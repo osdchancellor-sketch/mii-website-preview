@@ -3,10 +3,15 @@ import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
 import Cta from '../components/Cta.astro';
 import PostCard from '../components/PostCard.astro';
-import { site, stats, process, support, startups, agencies, spaces, software, labs, faqs, cld } from '../data/site';
+import Quiz from '../components/Quiz.astro';
+import { startupPages } from '../data/content';
+import { schemes } from '../data/more';
+import { guides } from '../data/content';
+import { site, stats, process, support, agencies, spaces, software, labs, faqs, cld } from '../data/site';
 import { posts, fmtDate } from '../data/news';
 
 const latest = posts[0];
+const photos = [...spaces, ...posts.map((p) => p.image)];
 const homeFaqs = faqs.filter((f) => ['What is MII Foundation?', 'Who can apply for the Incubation Program?', 'I only have an idea. Which program is right for me?', 'Does MII Foundation provide funding?', 'How do I apply?'].includes(f.q));
 const ticker = [...agencies.map((a) => a.name), 'Madhya Pradesh Startup Policy'];
 const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url }];
@@ -20,6 +25,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: si
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-inner">
+      <a class="pill-live" href={site.cohortUrl}><i></i> Cohort 01 applications are open <span aria-hidden="true">→</span></a>
       <span class="eyebrow">Medicaps Innovation &amp; Incubation Foundation · Indore</span>
       <h1 class="display">Where campus ideas become <span class="accent">companies.</span></h1>
       <p class="lead">MII Foundation is the official incubator of Medicaps University. We back founders with workspace, mentors, labs and access to funding, from the first idea to the first customers.</p>
@@ -41,7 +47,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: si
 
   <section class="wrap" aria-label="Impact in numbers">
     <div class="stats">
-      {stats.map((s) => <div class="stat reveal"><b>{s.value}</b><span>{s.label}</span></div>)}
+      {stats.map((s) => <div class="stat reveal"><b data-count>{s.value}</b><span>{s.label}</span></div>)}
     </div>
   </section>
 
@@ -104,12 +110,19 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: si
   </section>
 
   <section class="wrap section" style="padding-top:0">
+    <div class="split">
+      <div class="sticky reveal"><span class="eyebrow">Program finder</span><h2 class="h2">Not sure which one? Find out in <span class="accent">30 seconds.</span></h2><p class="lead">Three quick questions, one clear recommendation.</p></div>
+      <div class="reveal"><Quiz /></div>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
     <div class="head reveal">
       <span class="eyebrow">How incubation works</span>
       <h2 class="h2">Four stages from idea to market.</h2>
     </div>
-    <ol class="steps">
-      {process.map((p, i) => <li class="step reveal" style={`--d:${i * 70}ms`}><h3 class="h3">{p.title}</h3><p>{p.text}</p></li>)}
+    <ol class="steps" data-journey>
+      {process.map((p) => <li class="step"><h3 class="h3">{p.title}</h3><p>{p.text}</p></li>)}
     </ol>
   </section>
 
@@ -153,6 +166,29 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: si
     </div>
   </section>
 
+  <section class="section" style="padding-top:0" aria-label="Photos from MII Foundation">
+    <div class="photo-marquee"><div class="photo-track">
+      {[...photos, ...photos].map((src, i) => <img src={cld(src, 600, 'c_fill,ar_3:2')} alt={i < photos.length ? 'Life at MII Foundation' : ''} loading="lazy" decoding="async" width="420" height="280" />)}
+    </div></div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="grid g2">
+      <a class="card card-bone card-xl reveal" style="min-height:340px" href="/funding/">
+        <span class="num">Funding &amp; schemes</span>
+        <h3 class="h2" style="font-size:clamp(28px,3.2vw,42px)">{schemes.length} funding schemes, explained in plain language.</h3>
+        <p>Seed funds, prototype grants and fellowships from central and state agencies, and how we help you apply.</p>
+        <span class="link foot" style="align-self:start">Browse schemes <span class="arr" aria-hidden="true">→</span></span>
+      </a>
+      <a class="card card-xl reveal" style="min-height:340px;--d:90ms" href="/resources/">
+        <span class="num">Founder resources</span>
+        <h3 class="h2" style="font-size:clamp(28px,3.2vw,42px)">Free guides for first-time founders.</h3>
+        <ul class="ticks">{guides.map((g: any) => <li>{g.title}</li>)}</ul>
+        <span class="link foot" style="align-self:start">Read the guides <span class="arr" aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </section>
+
   <section class="wrap section" style="padding-top:0">
     <div class="head-row">
       <div class="head reveal">
@@ -162,13 +198,14 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: si
       <a class="link reveal" href="/startups/">View all startups <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <div class="grid g3">
-      {startups.slice(0, 3).map((s, i) => (
-        <article class="card startup reveal" style={`--d:${i * 70}ms`}>
+      {startupPages.slice(0, 3).map((s, i) => (
+        <a class="card startup reveal" style={`--d:${i * 70}ms`} href={`/startups/${s.slug}/`}>
           <div class="logo"><img src={cld(s.image, 400)} alt={`${s.name} logo`} loading="lazy" decoding="async" /></div>
           <span class="num">{s.sector}</span>
           <h3 class="h3">{s.name}</h3>
           <p>{s.text}</p>
-        </article>
+          <span class="link foot" style="align-self:start">{s.story ? 'Profile and story' : 'View profile'} <span class="arr" aria-hidden="true">→</span></span>
+        </a>
       ))}
     </div>
   </section>
@@ -179,7 +216,7 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: si
         <span class="eyebrow">News &amp; events</span>
         <h2 class="h2">What is happening on campus.</h2>
       </div>
-      <a class="link reveal" href="/news/">All news <span class="arr" aria-hidden="true">→</span></a>
+      <div class="cta-row reveal" style="gap:24px"><a class="link" href="/events/">Events <span class="arr" aria-hidden="true">→</span></a><a class="link" href="/news/">All news <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
     <div class="grid g2">
       {posts.slice(0, 2).map((p) => <div class="reveal"><PostCard post={p} /></div>)}

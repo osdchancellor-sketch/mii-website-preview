@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PostCard from '../components/PostCard.astro';
+import Cta from '../components/Cta.astro';
+import { site } from '../data/site';
+import { eventFormats } from '../data/more';
+import { posts } from '../data/news';
+---
+<Base title="Events: Demo Days, Competitions and Workshops" description="Events at MII Foundation, Medicaps University, Indore: Demo Day, the Vision X startup competition, bootcamps, workshops and investor showcases.">
+  <PageHero eyebrow="Events" lead="Demo days, competitions, bootcamps and investor sessions. This is where founders meet the people who can help.">
+    Where the ecosystem <span class="accent">meets.</span>
+    <div class="cta-row" slot="actions"><a class="pill-live" href={site.cohortUrl}><i></i> Cohort 01 applications are open <span aria-hidden="true">→</span></a></div>
+  </PageHero>
+
+  <section class="wrap section" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="head reveal"><span class="eyebrow">What we run</span><h2 class="h2">Events through the year.</h2><p class="lead">Dates are announced in the newsletter and on our social channels.</p></div>
+    <div style="border-top:1px solid var(--line)">
+      {eventFormats.map((e) => (
+        <div class="event-row reveal"><span class="when">{e.when}</span><div><h3 class="h3">{e.name}</h3><p>{e.text}</p></div><a class="link" href="/contact/">Ask about dates <span class="arr" aria-hidden="true">→</span></a></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="head-row"><div class="head reveal"><span class="eyebrow">Past events</span><h2 class="h2">Recaps.</h2></div><a class="link reveal" href="/news/">All news <span class="arr" aria-hidden="true">→</span></a></div>
+    <div class="grid g2">{posts.map((p) => <div class="reveal"><PostCard post={p} /></div>)}</div>
+  </section>
+
+  <Cta eyebrow="Host or speak" title="Want to run an event with us?" text="We partner with companies, investors and student bodies on workshops, hackathons and talks." />
+</Base>

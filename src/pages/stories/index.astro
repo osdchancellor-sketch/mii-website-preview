@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Cta from '../../components/Cta.astro';
+import { stories } from '../../data/content';
+import { cld } from '../../data/site';
+---
+<Base title="Founder Stories" description="Stories from founders building at MII Foundation, Medicaps University: the problems they chose, what they are building and why it matters.">
+  <PageHero eyebrow="Founder stories" lead="Every startup begins with someone who decided a problem was worth their time. These are a few of them.">
+    The people building at <span class="accent">MII.</span>
+  </PageHero>
+  <section class="wrap section" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="grid g3">
+      {stories.map((s: any, i: number) => (
+        <a class="card startup reveal" style={`--d:${(i % 3) * 70}ms`} href={`/stories/${s.slug}/`}>
+          <div class="logo"><img src={cld(s.company.image, 400)} alt={`${s.company.name} logo`} loading="lazy" decoding="async" /></div>
+          <span class="num">{s.company.sector}</span>
+          <h2 class="h3">{s.title}</h2>
+          <p>{s.description}</p>
+          <span class="link foot" style="align-self:start">Read the story <span class="arr" aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <Cta eyebrow="Your story" title="The next story could be yours." />
+</Base>

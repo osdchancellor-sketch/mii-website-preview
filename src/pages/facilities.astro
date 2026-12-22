@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { office, software, spaces, cld } from '../data/site';
+import { labDetails, facilityFaqs } from '../data/more';
+const groups = [...new Set(labDetails.map((l) => l.group))];
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: facilityFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title="Facilities and Labs" description="Co-working space, engineering software and advanced labs at MII Foundation, Medicaps University: 3D printing, fabrication, automation, pharma tech, chemical research and more." jsonld={jsonld}>
+  <PageHero eyebrow="Facilities & labs" lead="A startup desk is easy to find. A startup desk next to a fabrication workshop, a pharma lab and an agriculture faculty is not.">
+    A workspace with a university's labs <span class="accent">behind it.</span>
+  </PageHero>
+
+  <section class="wrap" style="padding-bottom:var(--section)">
+    <div class="bento reveal">
+      <figure class="b-big"><img src={cld(spaces[0], 1000)} alt="Main co-working space at MII Foundation" loading="lazy" decoding="async" /></figure>
+      <figure><img src={cld(spaces[1], 600)} alt="Workstations" loading="lazy" decoding="async" /></figure>
+      <figure><img src={cld(spaces[2], 600)} alt="Meeting area" loading="lazy" decoding="async" /></figure>
+      <figure><img src={cld(spaces[3], 600)} alt="Incubation centre interior" loading="lazy" decoding="async" /></figure>
+      <figure><img src={cld(spaces[4], 600)} alt="Seating at the incubation centre" loading="lazy" decoding="async" /></figure>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="split">
+      <div class="sticky reveal"><span class="eyebrow">Workspace</span><h2 class="h2">Everything for the working day.</h2><p class="lead">A collaborative space designed for focus, meetings and the occasional late night.</p></div>
+      <dl class="rows reveal">{office.map((o, i) => <div class="row"><dt>0{i + 1}</dt><dd>{o}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="wrap" style="max-width:none;padding-inline:0">
+    <div class="band band-glow dark section"><div class="wrap">
+      <div class="head reveal"><span class="eyebrow">Software</span><h2 class="h2">Design, simulate and analyse with industry tools.</h2><p class="lead">Licensed engineering software that would cost an early team a large share of its budget.</p></div>
+      <div class="grid g3">{software.map((s, i) => <div class="reveal" style={`--d:${(i % 3) * 70}ms;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)`}><h3 class="h3">{s}</h3></div>)}</div>
+    </div></div>
+  </section>
+
+  <section class="wrap section">
+    <div class="head reveal"><span class="eyebrow">{labDetails.length} advanced facilities</span><h2 class="h2">Labs for products you can hold.</h2></div>
+    {groups.map((g) => (
+      <div class="split" style="margin-bottom:48px">
+        <h3 class="h3 reveal" style="padding-top:26px">{g}</h3>
+        <dl class="rows reveal">{labDetails.filter((l) => l.group === g).map((l) => <div class="row"><dt>{l.name}</dt><dd style="font-size:17px;color:var(--ink-2)">{l.text}</dd></div>)}</dl>
+      </div>
+    ))}
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="split">
+      <div class="sticky reveal"><span class="eyebrow">Facilities FAQ</span><h2 class="h2">Good to know.</h2></div>
+      <div class="reveal"><Faq items={facilityFaqs} /></div>
+    </div>
+  </section>
+  <Cta eyebrow="See it yourself" title="Visit the incubation centre." text="Book a visit and we will walk you through the workspace and labs." />
+</Base>

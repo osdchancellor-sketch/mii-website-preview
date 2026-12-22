@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { site, agencies, cld } from '../data/site';
+import { schemes, fundingSteps, fundingFaqs } from '../data/more';
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: fundingFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Government funding schemes for startups in India', itemListElement: schemes.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: s.url })) },
+];
+---
+<Base title="Startup Funding and Government Schemes" description="A founder's guide to startup funding schemes in India: Startup India Seed Fund, NIDHI PRAYAS, MP Startup Policy, MSME, BIRAC BIG, iDEX and more, and how MII Foundation helps you apply." jsonld={jsonld}>
+  <PageHero eyebrow="Funding & schemes" lead="Grants, fellowships and seed support exist at every stage. The hard part is knowing which one fits and preparing an application that wins. That is where we help.">
+    Find the funding that fits your <span class="accent">stage.</span>
+    <div class="cta-row" slot="actions">
+      <a class="btn btn-ink" href="/contact/?role=entrepreneur">Ask about funding <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#schemes">Browse schemes</a>
+    </div>
+  </PageHero>
+
+  <section class="wrap section" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="head reveal"><span class="eyebrow">How we help</span><h2 class="h2">From shortlist to sanction.</h2></div>
+    <ol class="steps" data-journey>{fundingSteps.map((p) => <li class="step"><h3 class="h3">{p.title}</h3><p>{p.text}</p></li>)}</ol>
+  </section>
+
+  <section class="wrap section" id="schemes" style="padding-top:0">
+    <div class="head reveal">
+      <span class="eyebrow">{schemes.length} schemes</span>
+      <h2 class="h2">Schemes founders ask us about.</h2>
+      <p class="note">Amounts are the upper limits stated in each scheme's guidelines and can change. Eligibility and selection are decided by the agency that runs the scheme. Check the official page before you apply.</p>
+    </div>
+    <div style="border-top:1px solid var(--line)">
+      {schemes.map((s) => (
+        <article class="scheme reveal">
+          <div><h3>{s.name}</h3><p class="by">{s.by}</p></div>
+          <div><p class="amt">{s.amount}</p><p>{s.text}</p><p class="mono muted" style="margin-top:12px">For: {s.stage}</p></div>
+          <a class="link" href={s.url} target="_blank" rel="noopener">Official site <span class="arr" aria-hidden="true">↗</span></a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="head reveal"><span class="eyebrow">Agencies in our network</span><h2 class="h2">Connected to national and state funders.</h2></div>
+    <div class="logo-grid reveal">{agencies.map((a) => <div class="logo-cell"><img src={cld(a.image, 300)} alt={a.name} loading="lazy" decoding="async" /></div>)}</div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="split">
+      <div class="sticky reveal"><span class="eyebrow">Funding FAQ</span><h2 class="h2">Common questions about startup funding.</h2><a class="link" style="justify-self:start" href="/resources/dpiit-recognition/">Guide: getting DPIIT recognition <span class="arr" aria-hidden="true">→</span></a></div>
+      <div class="reveal"><Faq items={fundingFaqs} /></div>
+    </div>
+  </section>
+  <Cta eyebrow="Next step" title="Not sure which scheme fits?" text="Tell us your sector and stage. We will point you to the schemes worth your time." />
+</Base>

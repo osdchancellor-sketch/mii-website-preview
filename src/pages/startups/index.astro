@@ -1,8 +1,9 @@
 ---
-import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
-import Cta from '../components/Cta.astro';
-import { startups, stats, cld } from '../data/site';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Cta from '../../components/Cta.astro';
+import { stats, cld } from '../../data/site';
+import { startupPages as startups } from '../../data/content';
 ---
 <Base title="Startups at MII Foundation" description="Meet the startups building at MII Foundation, Medicaps University: PocketVendr, Noteables, ILYSIANO Consultancy, IQ Paths and SDC.">
   <PageHero eyebrow="Portfolio" lead="Founders across commerce, consulting, personal branding and software are building their companies at MII Foundation.">
@@ -11,12 +12,13 @@ import { startups, stats, cld } from '../data/site';
   <section class="wrap section" style="padding-top:clamp(24px,4vw,48px)">
     <div class="grid g3">
       {startups.map((s, i) => (
-        <article class="card startup reveal" style={`--d:${(i % 3) * 70}ms`}>
+        <a class="card startup reveal" style={`--d:${(i % 3) * 70}ms`} href={`/startups/${s.slug}/`}>
           <div class="logo"><img src={cld(s.image, 400)} alt={`${s.name} logo`} loading="lazy" decoding="async" /></div>
           <span class="num">{s.sector}</span>
           <h2 class="h3">{s.name}</h2>
           <p>{s.text}</p>
-        </article>
+          <span class="link foot" style="align-self:start">View profile <span class="arr" aria-hidden="true">→</span></span>
+        </a>
       ))}
       <a class="card card-ink reveal" href="/apply/">
         <span class="num" style="color:rgba(251,250,248,.6)">Your startup</span>
@@ -27,7 +29,7 @@ import { startups, stats, cld } from '../data/site';
     </div>
   </section>
   <section class="wrap section" style="padding-top:0" aria-label="Impact in numbers">
-    <div class="stats">{stats.map((s) => <div class="stat reveal"><b>{s.value}</b><span>{s.label}</span></div>)}</div>
+    <div class="stats">{stats.map((s) => <div class="stat reveal"><b data-count>{s.value}</b><span>{s.label}</span></div>)}</div>
   </section>
   <Cta />
 </Base>

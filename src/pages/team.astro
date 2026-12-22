@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { leaders, mentors, cld } from '../data/site';
+import { waysToJoin, values } from '../data/more';
+---
+<Base title="Team and Careers" description="Meet the team behind MII Foundation at Medicaps University, Indore, and find ways to join: internships, startup jobs, event volunteering and team roles.">
+  <PageHero eyebrow="Team & careers" lead="A small team, a large network of mentors, and a campus full of builders.">
+    The people behind <span class="accent">MII.</span>
+  </PageHero>
+
+  <section class="wrap section" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="head reveal"><span class="eyebrow">Leadership</span><h2 class="h2">Leaders at MII Foundation.</h2></div>
+    <div class="people" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+      {leaders.map((l, i) => (
+        <article class="person reveal" style={`--d:${i * 60}ms`}>
+          <div class="ph"><img src={cld(l.image, 560, 'c_fill,g_face,ar_4:5')} alt={l.name} loading="lazy" decoding="async" width="560" height="700" /></div>
+          <h3>{l.name}</h3><p>{l.role}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="split">
+      <div class="sticky reveal"><span class="eyebrow">How we work</span><h2 class="h2">What we care about.</h2></div>
+      <dl class="rows reveal">{values.map((v) => <div class="row"><dt>{v.title}</dt><dd>{v.text}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="wrap" style="max-width:none;padding-inline:0">
+    <div class="band band-glow dark section-tight"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center">
+      <div style="display:grid;gap:10px"><span class="eyebrow">Mentor network</span><h2 class="h2" style="font-size:clamp(28px,3.4vw,44px)">{mentors.length} mentors stand behind the team.</h2></div>
+      <a class="btn btn-paper" href="/mentors/">Meet the mentors <span class="arr" aria-hidden="true">→</span></a>
+    </div></div>
+  </section>
+
+  <section class="wrap section" id="careers">
+    <div class="head reveal"><span class="eyebrow">Careers</span><h2 class="h2">Four ways to work with us.</h2><p class="lead">We do not always have fixed openings. If one of these fits, write to us and tell us what you would like to do.</p></div>
+    <div class="grid g2">
+      {waysToJoin.map((w, i) => (
+        <a class="card reveal" style={`--d:${(i % 2) * 80}ms`} href="/contact/?role=other">
+          <span class="num">{w.who}</span><h3 class="h3">{w.title}</h3><p>{w.text}</p>
+          <span class="link foot" style="align-self:start">Get in touch <span class="arr" aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

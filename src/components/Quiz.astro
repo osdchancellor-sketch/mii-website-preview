@@ -1,0 +1,47 @@
+---
+import { site } from '../data/site';
+---
+<div class="quiz card" data-quiz>
+  <div class="quiz-head"><span class="num">Program finder · 3 questions</span><div class="quiz-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div></div>
+  <div data-step="stage">
+    <h3 class="h3">Where is your startup today?</h3>
+    <div class="quiz-opts">
+      <button type="button" data-answer="idea">I have an idea</button>
+      <button type="button" data-answer="prototype">Prototype or MVP</button>
+      <button type="button" data-answer="market">Product in the market</button>
+    </div>
+  </div>
+  <div data-step="registered" hidden>
+    <h3 class="h3">Is your company registered?</h3>
+    <div class="quiz-opts">
+      <button type="button" data-answer="no">Not yet</button>
+      <button type="button" data-answer="yes">Yes: Pvt Ltd, LLP or Partnership</button>
+    </div>
+  </div>
+  <div data-step="need" hidden>
+    <h3 class="h3">What do you need most right now?</h3>
+    <div class="quiz-opts">
+      <button type="button" data-answer="structure">Structure and mentors</button>
+      <button type="button" data-answer="labs">Labs and workspace</button>
+      <button type="button" data-answer="funding">Funding and investors</button>
+    </div>
+  </div>
+  <div data-step="result" hidden aria-live="polite">
+    <div data-result="cohort" hidden>
+      <span class="mono muted">Your best fit</span>
+      <h3 class="h2" style="font-size:clamp(26px,3vw,38px);margin:8px 0 12px">Zero-to-Company <span class="accent">cohort</span></h3>
+      <p>Twelve weeks from idea to a registered company with a live MVP and first customers. No cash fee.</p>
+      <div class="cta-row" style="margin-top:18px"><a class="btn btn-ink" href={site.cohortUrl}>Visit the cohort site <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+    <div data-result="incubation" hidden>
+      <span class="mono muted">Your best fit</span>
+      <h3 class="h2" style="font-size:clamp(26px,3vw,38px);margin:8px 0 12px">Incubation <span class="accent">Program</span></h3>
+      <p>Milestone-driven support for registered startups: workspace, mentors, labs and access to seed funding.</p>
+      <div class="cta-row" style="margin-top:18px"><a class="btn btn-ink" href="/apply/">Apply for incubation <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+    <p class="quiz-extra" data-extra="funding" hidden>Looking for capital? See the <a href="/funding/">funding schemes</a> you may qualify for.</p>
+    <p class="quiz-extra" data-extra="labs" hidden>Take a look at the <a href="/facilities/">facilities and labs</a> you would be working in.</p>
+    <p class="quiz-extra" data-extra="structure" hidden>Meet the <a href="/mentors/">mentors</a> who would guide you.</p>
+    <button class="link" type="button" data-restart style="background:none;border-width:0 0 1px;cursor:pointer;font:inherit;margin-top:18px">Start again</button>
+  </div>
+</div>

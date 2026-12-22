@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Cta from '../../components/Cta.astro';
+import { guides } from '../../data/content';
+const more = [
+  { t: 'Funding & schemes', d: 'Grants, fellowships and seed support, and who each one is for.', h: '/funding/' },
+  { t: 'Frequently asked questions', d: 'Short answers on incubation, the cohort, funding and facilities.', h: '/faq/' },
+  { t: 'Program eligibility', d: 'Check whether your startup qualifies for the Incubation Program.', h: '/programs/#eligibility' },
+];
+---
+<Base title="Founder Resources and Guides" description="Free guides for first-time founders in India: DPIIT recognition, Private Limited vs LLP, a 10-slide pitch deck outline and a startup glossary.">
+  <PageHero eyebrow="Resources" lead="Practical guides for first-time founders, written by the MII team. Free to read, no sign-up.">
+    Start smarter. Skip the <span class="accent">guesswork.</span>
+  </PageHero>
+  <section class="wrap section" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="grid g2">
+      {guides.map((g: any, i: number) => (
+        <a class="card card-xl reveal" style={`--d:${(i % 2) * 80}ms;min-height:260px`} href={`/resources/${g.slug}/`}>
+          <span class="num">{g.kicker} · 0{i + 1}</span><h2 class="h3" style="font-size:clamp(24px,2.6vw,32px)">{g.title}</h2><p>{g.description}</p>
+          <span class="link foot" style="align-self:start">Read the guide <span class="arr" aria-hidden="true">→</span></span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="wrap section" style="padding-top:0">
+    <div class="head reveal"><span class="eyebrow">Also useful</span><h2 class="h2">More for founders.</h2></div>
+    <div class="grid g3">{more.map((m) => <a class="card card-bone reveal" href={m.h}><h3 class="h3">{m.t}</h3><p>{m.d}</p><span class="link foot" style="align-self:start">Open <span class="arr" aria-hidden="true">→</span></span></a>)}</div>
+    <div class="card reveal" style="margin-top:20px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+      <div style="display:grid;gap:8px;max-width:60ch"><h3 class="h3">Brochure and policy documents</h3><p>The MII Foundation brochure, incubation policies and state and central startup policy documents are available on request.</p></div>
+      <a class="btn btn-ink" href="/contact/">Request documents <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <Cta />
+</Base>

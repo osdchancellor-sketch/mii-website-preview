@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import { stories } from '../../data/content';
+import { site, cld } from '../../data/site';
+import { slugify } from '../../data/more';
+export function getStaticPaths() { return stories.map((story: any) => ({ params: { slug: story.slug }, props: { story } })); }
+const { story } = Astro.props as any;
+const { Content } = story;
+const url = `${site.url}/stories/${story.slug}/`;
+const more = stories.filter((s: any) => s.slug !== story.slug);
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: story.title, description: story.description, mainEntityOfPage: url, author: { '@type': 'Organization', name: site.name }, publisher: { '@id': `${site.url}/#organization` }, about: { '@type': 'Organization', name: story.company.name } },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: site.url }, { '@type': 'ListItem', position: 2, name: 'Founder stories', item: `${site.url}/stories/` }, { '@type': 'ListItem', position: 3, name: story.title, item: url } ] },
+];
+---
+<Base title={story.title} description={story.description} type="article" jsonld={jsonld}>
+  <article>
+    <header class="hero" style="padding-bottom:clamp(32px,5vw,56px)">
+      <div class="hero-grid" aria-hidden="true"></div><div class="hero-glow" aria-hidden="true"></div>
+      <div class="wrap hero-inner" style="max-width:980px">
+        <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/stories/">Founder stories</a><span>/</span><span>{story.company.name}</span></nav>
+        {story.draft && <span class="badge">Draft · details to be confirmed with the founders</span>}
+        <h1 class="h1" style="font-size:clamp(34px,5vw,64px)">{story.title}</h1>
+        <p class="lead">{story.description}</p>
+      </div>
+    </header>
+    <div class="wrap" style="max-width:980px">
+      <div class="split split-form">
+        <div class="prose"><Content /></div>
+        <aside class="sticky">
+          <div class="profile-logo"><img src={cld(story.company.image, 500)} alt={`${story.company.name} logo`} /></div>
+          <dl class="rows"><div class="row" style="grid-template-columns:90px 1fr"><dt>Startup</dt><dd style="font-size:17px">{story.company.name}</dd></div><div class="row" style="grid-template-columns:90px 1fr"><dt>Sector</dt><dd style="font-size:17px">{story.company.sector}</dd></div></dl>
+          <a class="link" style="justify-self:start" href={`/startups/${slugify(story.company.name)}/`}>Startup profile <span class="arr" aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+    </div>
+  </article>
+  <section class="wrap section">
+    <div class="head"><span class="eyebrow">More stories</span></div>
+    <div class="grid g2">{more.map((s: any) => <a class="card" href={`/stories/${s.slug}/`}><span class="num">{s.company.sector}</span><h2 class="h3">{s.title}</h2><p>{s.description}</p><span class="link foot" style="align-self:start">Read the story <span class="arr" aria-hidden="true">→</span></span></a>)}</div>
+  </section>
+</Base>

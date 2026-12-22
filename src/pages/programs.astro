@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Cta from '../components/Cta.astro';
+import Quiz from '../components/Quiz.astro';
 import { site, process, eligibility, office, software, labs, support, spaces, cld } from '../data/site';
 const cohortPhases = [
   { w: 'Weeks 1–3', t: 'Foundation and problem validation' },
@@ -19,7 +20,14 @@ const cohortPhases = [
     </div>
   </PageHero>
 
-  <section class="wrap section" id="incubation" style="padding-top:clamp(24px,4vw,48px)">
+  <section class="wrap section" style="padding-top:clamp(24px,4vw,48px);padding-bottom:0">
+    <div class="split">
+      <div class="sticky reveal"><span class="eyebrow">Not sure where to start?</span><h2 class="h2">Find your program in <span class="accent">30 seconds.</span></h2><p class="lead">Answer three questions and we will point you to the right one.</p></div>
+      <div class="reveal"><Quiz /></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="incubation">
     <div class="split">
       <div class="sticky reveal">
         <span class="eyebrow">Incubation Program</span>
@@ -40,7 +48,7 @@ const cohortPhases = [
 
   <section class="wrap section" style="padding-top:0">
     <div class="head reveal"><span class="eyebrow">Incubation process</span><h2 class="h2">Four stages, one clear path.</h2></div>
-    <ol class="steps">{process.map((p, i) => <li class="step reveal" style={`--d:${i * 70}ms`}><h3 class="h3">{p.title}</h3><p>{p.text}</p></li>)}</ol>
+    <ol class="steps" data-journey>{process.map((p) => <li class="step"><h3 class="h3">{p.title}</h3><p>{p.text}</p></li>)}</ol>
   </section>
 
   <section class="wrap section" id="eligibility" style="padding-top:0">
@@ -79,7 +87,7 @@ const cohortPhases = [
   </section>
 
   <section class="wrap section" id="facilities" style="padding-top:0">
-    <div class="head reveal"><span class="eyebrow">Facilities</span><h2 class="h2">Office, software and advanced labs.</h2></div>
+    <div class="head-row"><div class="head reveal"><span class="eyebrow">Facilities</span><h2 class="h2">Office, software and advanced labs.</h2></div><a class="link reveal" href="/facilities/">Explore all facilities <span class="arr" aria-hidden="true">→</span></a></div>
     <div class="bento reveal" style="margin-bottom:20px">
       <figure class="b-wide"><img src={cld(spaces[0], 900)} alt="Co-working space at MII Foundation" loading="lazy" decoding="async" /></figure>
       <figure><img src={cld(spaces[4], 600)} alt="Incubation centre seating" loading="lazy" decoding="async" /></figure>

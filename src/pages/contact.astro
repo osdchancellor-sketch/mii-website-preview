@@ -40,10 +40,4 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'ContactPage', name
       </aside>
     </div>
   </section>
-  <script>
-    // Preselect the role when arriving from the Investors or Mentors page.
-    const role = new URLSearchParams(location.search).get('role');
-    const sel = document.getElementById('c-role') as HTMLSelectElement | null;
-    if (role && sel && [...sel.options].some((o) => o.value === role)) sel.value = role;
-  </script>
 </Base>
