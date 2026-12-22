@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import { leaders, support, spaces, campusBodies, partnerLogos, office, cld } from '../data/site';
+---
+<Base title="About MII Foundation" description="MII Foundation is the official incubation centre of Medicaps University, Indore, recognised under the Madhya Pradesh Startup Policy. Read our mission, vision and meet the team.">
+  <PageHero eyebrow="About" lead="MII Foundation (Medicaps Innovation and Incubation Foundation) is the official incubation centre of Medicaps University, Indore.">
+    Fostering innovation from campus to <span class="accent">market.</span>
+  </PageHero>
+
+  <section class="wrap section" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="grid g2">
+      <div class="card card-bone card-xl reveal" style="min-height:300px"><span class="num">Mission</span><p class="h3" style="color:var(--ink);font-size:clamp(24px,2.6vw,34px);line-height:1.2">To enable innovation by nurturing startups with the right mix of funding, mentorship and academic support.</p></div>
+      <div class="card card-ink card-xl reveal" style="min-height:300px;--d:90ms"><span class="num" style="color:rgba(251,250,248,.6)">Vision</span><p class="h3" style="color:var(--paper);font-size:clamp(24px,2.6vw,34px);line-height:1.2">To be India's most impactful university-led incubator.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="split">
+      <div class="sticky reveal"><span class="eyebrow">Who we are</span><h2 class="h2">A catalyst for new ventures.</h2></div>
+      <div class="reveal" style="display:grid;gap:22px">
+        <p class="lead">We were established to create an ecosystem that fosters innovation, entrepreneurship and startup growth.</p>
+        <p style="color:var(--ink-2);max-width:62ch">Recognised as a startup incubator under the Madhya Pradesh Startup Policy, MII Foundation turns innovative ideas into viable business ventures. We give early-stage startups a complete support system.</p>
+        <dl class="rows">{support.map((s) => <div class="row"><dt>{s.title}</dt><dd style="font-size:17px;color:var(--ink-2)">{s.text}</dd></div>)}</dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="head reveal"><span class="eyebrow">Leadership</span><h2 class="h2">Leaders at MII Foundation.</h2></div>
+    <div class="people" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))">
+      {leaders.map((l, i) => (
+        <article class="person reveal" style={`--d:${i * 60}ms`}>
+          <div class="ph"><img src={cld(l.image, 560, 'c_fill,g_face,ar_4:5')} alt={l.name} loading="lazy" decoding="async" width="560" height="700" /></div>
+          <h3>{l.name}</h3><p>{l.role}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="head reveal">
+      <span class="eyebrow">Incubation centre</span>
+      <h2 class="h2">A co-working space built for focus.</h2>
+      <p class="lead">A collaborative environment where you can work efficiently, meet like-minded founders and grow your business.</p>
+    </div>
+    <div class="bento reveal">
+      <figure class="b-big"><img src={cld(spaces[0], 1000)} alt="Main co-working space at MII Foundation" loading="lazy" decoding="async" /></figure>
+      <figure><img src={cld(spaces[1], 600)} alt="Workstations" loading="lazy" decoding="async" /></figure>
+      <figure><img src={cld(spaces[2], 600)} alt="Meeting area" loading="lazy" decoding="async" /></figure>
+      <figure><img src={cld(spaces[3], 600)} alt="Incubation centre interior" loading="lazy" decoding="async" /></figure>
+      <figure><img src={cld(spaces[4], 600)} alt="Seating at the incubation centre" loading="lazy" decoding="async" /></figure>
+    </div>
+    <div class="chips reveal" style="margin-top:20px">{office.map((o) => <span class="chip">{o}</span>)}</div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="split">
+      <div class="sticky reveal"><span class="eyebrow">Entrepreneurial ecosystem at Medicaps</span><h2 class="h2">Part of a wider campus network.</h2><p class="lead">MII Foundation works alongside the student and faculty bodies that drive innovation at Medicaps University.</p></div>
+      <div class="reveal" style="display:grid;gap:28px">
+        <div class="grid g2">{campusBodies.map((c) => <div class="card card-bone"><h3 class="h3">{c}</h3></div>)}</div>
+        <div><p class="mono muted" style="margin-bottom:14px">Ecosystem partners</p>
+          <div class="logo-grid" style="grid-template-columns:repeat(4,1fr)">{partnerLogos.slice(0, 8).map((p) => <div class="logo-cell"><img src={cld(p, 240)} alt="Ecosystem partner" loading="lazy" decoding="async" /></div>)}</div>
+        </div>
+        <a class="link" style="justify-self:start" href="/mentors/">All partners and agencies <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="card card-bone reveal" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px">
+      <div style="display:grid;gap:8px;max-width:60ch"><h2 class="h3">Brochure and policies</h2><p>Need the MII Foundation brochure, our incubation policies, or guidance on Startup India and MP Startup policies? Ask and we will send them over.</p></div>
+      <a class="btn btn-ink" href="/contact/">Request documents <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <Cta />
+</Base>

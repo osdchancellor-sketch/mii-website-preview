@@ -1,0 +1,14 @@
+---
+import { cld } from '../data/site';
+import { fmtDate } from '../data/news';
+const { post, feature = false } = Astro.props;
+---
+<a class:list={['post', feature && 'post-feature']} href={`/news/${post.slug}/`}>
+  <div class="thumb"><img src={cld(post.image, feature ? 1200 : 800)} alt={post.imageAlt} loading="lazy" decoding="async" width="800" height="500" /></div>
+  <div style="display:grid;gap:14px">
+    <div class="meta mono"><span>{post.category}</span><time datetime={post.date.toISOString()}>{fmtDate(post.date)}</time></div>
+    <h3 class={feature ? 'h2' : undefined}>{post.title}</h3>
+    <p>{post.description}</p>
+    <span class="link" style="justify-self:start">Read the story <span class="arr" aria-hidden="true">→</span></span>
+  </div>
+</a>

@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { mentors, agencies, partnerLogos, cld } from '../data/site';
+---
+<Base title="Mentors and Partners" description="Meet the mentors, ecosystem partners and government funding agencies behind MII Foundation: industry founders, government officials and Medicaps University faculty.">
+  <PageHero eyebrow="Mentors & partners" lead="At our incubation centre, no entrepreneur walks alone. Mentors bring decades of experience; partners bring resources, networks and market access.">
+    Guided by visionaries. Backed by <span class="accent">changemakers.</span>
+    <div class="cta-row" slot="actions">
+      <a class="btn btn-ink" href="/contact/?role=mentor">Join as a mentor <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+  </PageHero>
+
+  <section class="wrap section" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="head reveal"><span class="eyebrow">{mentors.length} mentors</span><h2 class="h2">Mentors at MII Foundation.</h2></div>
+    <div class="people">
+      {mentors.map((m, i) => (
+        <article class="person reveal" style={`--d:${(i % 5) * 50}ms`}>
+          <div class="ph"><img src={cld(m.image, 480, 'c_fill,g_face,ar_4:5')} alt={m.name} loading="lazy" decoding="async" width="480" height="600" /></div>
+          <h3>{m.name}</h3>
+          <p>{m.role}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="head reveal"><span class="eyebrow">Ecosystem partners</span><h2 class="h2">Partners who open doors.</h2></div>
+    <div class="logo-grid reveal">{partnerLogos.map((p) => <div class="logo-cell"><img src={cld(p, 300)} alt="MII Foundation ecosystem partner" loading="lazy" decoding="async" /></div>)}</div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="head reveal"><span class="eyebrow">Government funding agencies</span><h2 class="h2">Agencies in our network.</h2></div>
+    <div class="logo-grid reveal">{agencies.map((a) => <div class="logo-cell"><img src={cld(a.image, 300)} alt={a.name} loading="lazy" decoding="async" /></div>)}</div>
+  </section>
+
+  <section class="wrap" style="max-width:none;padding-inline:0">
+    <div class="band band-glow dark section"><div class="wrap" style="display:grid;gap:28px">
+      <span class="eyebrow">Mentor with us</span>
+      <h2 class="h1" style="max-width:16ch">Your experience can shorten a founder's journey.</h2>
+      <p class="lead">Tell us your area of expertise and how much time you can give. We will match you with startups that need it.</p>
+      <div class="cta-row"><a class="btn btn-paper" href="/contact/?role=mentor">Join as a mentor <span class="arr" aria-hidden="true">→</span></a></div>
+    </div></div>
+  </section>
+</Base>

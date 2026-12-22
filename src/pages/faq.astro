@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import Cta from '../components/Cta.astro';
+import { faqs } from '../data/site';
+const groups = [...new Set(faqs.map((f) => f.group))];
+const jsonld = [{
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+}];
+---
+<Base title="Frequently Asked Questions" description="Answers about MII Foundation: who can apply for incubation, what support startups get, funding, facilities, the Zero-to-Company cohort and how to apply." jsonld={jsonld}>
+  <PageHero eyebrow="FAQ" lead="Short answers to what founders, investors and mentors ask most. If yours is missing, write to us.">
+    Questions, <span class="accent">answered.</span>
+  </PageHero>
+  <section class="wrap section" style="padding-top:clamp(24px,4vw,48px)">
+    {groups.map((g) => (
+      <div class="split faq-group">
+        <h2 class="h3 reveal" style="padding-top:22px">{g}</h2>
+        <div class="reveal"><Faq items={faqs.filter((f) => f.group === g)} /></div>
+      </div>
+    ))}
+  </section>
+  <Cta eyebrow="Still have a question?" title="Talk to the MII team." text="Call, email or send a message. We reply Monday to Saturday." />
+</Base>

@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostCard from '../../components/PostCard.astro';
+import { posts, fmtDate } from '../../data/news';
+import { site, cld } from '../../data/site';
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = post;
+const url = `${site.url}/news/${post.slug}/`;
+const more = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
+const jsonld = [
+  {
+    '@context': 'https://schema.org', '@type': 'NewsArticle', headline: post.title, description: post.description,
+    image: [cld(post.image, 1200)], datePublished: post.date.toISOString(), dateModified: post.date.toISOString(),
+    mainEntityOfPage: url, author: { '@type': 'Organization', name: site.name, url: site.url },
+    publisher: { '@id': `${site.url}/#organization` },
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+      { '@type': 'ListItem', position: 2, name: 'News', item: `${site.url}/news/` },
+      { '@type': 'ListItem', position: 3, name: post.title, item: url },
+    ],
+  },
+];
+---
+<Base title={post.title} description={post.description} image={cld(post.image, 1200, 'h_630,c_fill')} type="article" jsonld={jsonld}>
+  <article>
+    <header class="hero" style="padding-bottom:clamp(32px,5vw,56px)">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="wrap hero-inner" style="max-width:980px">
+        <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/news/">News</a><span>/</span><span>{post.category}</span></nav>
+        <h1 class="h1" style="font-size:clamp(34px,5vw,64px)">{post.title}</h1>
+        <p class="lead">{post.description}</p>
+        <p class="mono muted"><time datetime={post.date.toISOString()}>{fmtDate(post.date)}</time> · MII Foundation</p>
+      </div>
+    </header>
+    <div class="wrap" style="max-width:1100px"><figure class="article-cover"><img src={cld(post.image, 1600)} alt={post.imageAlt} width="1600" height="900" fetchpriority="high" /></figure></div>
+    <div class="wrap section-tight" style="max-width:980px">
+      <div class="prose"><Content /></div>
+      <div class="cta-row" style="margin-top:48px"><a class="btn btn-ghost" href="/news/"><span aria-hidden="true">←</span> All news</a><a class="btn btn-ink" href="/apply/">Apply for incubation <span class="arr" aria-hidden="true">→</span></a></div>
+    </div>
+  </article>
+  {more.length > 0 && (
+    <section class="wrap section" style="padding-top:clamp(24px,4vw,48px)">
+      <div class="head"><span class="eyebrow">More news</span></div>
+      <div class="grid g2">{more.map((p) => <PostCard post={p} />)}</div>
+    </section>
+  )}
+</Base>

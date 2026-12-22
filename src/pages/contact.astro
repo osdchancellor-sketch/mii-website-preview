@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact MII Foundation', url: `${site.url}/contact/` }];
+---
+<Base title="Contact MII Foundation" description="Contact MII Foundation at Medicaps University, AB Road, Pigdamber, Rau, Indore. Call +91-7723019451 or email info@miifoundation.com. Open Monday to Saturday." jsonld={jsonld}>
+  <PageHero eyebrow="Contact" lead="Founders, investors, mentors and students are all welcome. Send a message and the right person will reply.">
+    Have a question? <span class="accent">Reach out.</span>
+  </PageHero>
+  <section class="wrap section" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="split split-form">
+      <div class="form-card reveal">
+        <form class="form" data-form="contact" data-endpoint={site.api.contact} data-success="Thank you. Your message has reached the MII team and we will reply soon." novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="c-name">Full name</label><input id="c-name" name="name" type="text" autocomplete="name" required /><span class="err" aria-live="polite"></span></div>
+            <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required /><span class="err" aria-live="polite"></span></div>
+            <div class="field"><label for="c-phone">Mobile number</label><input id="c-phone" name="contact" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit number" required /><span class="err" aria-live="polite"></span></div>
+            <div class="field"><label for="c-role">What describes you best</label>
+              <select id="c-role" name="role" required>
+                <option value="">Select a role</option>
+                <option value="entrepreneur">Entrepreneur</option><option value="student">Student</option>
+                <option value="investor">Investor</option><option value="mentor">Mentor</option><option value="other">Other</option>
+              </select><span class="err" aria-live="polite"></span></div>
+          </div>
+          <div class="field"><label for="c-msg">Message <span class="opt">(optional)</span></label><textarea id="c-msg" name="message" placeholder="How can we help?"></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="c-web">Company website</label><input class="hp-input" id="c-web" name="company_website" type="text" tabindex="-1" autocomplete="off" /></div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <div class="cta-row"><button class="btn btn-ink" type="submit">Send message <span class="arr" aria-hidden="true">→</span></button><span class="muted" style="font-size:14px">We reply Monday to Saturday.</span></div>
+        </form>
+      </div>
+      <aside class="reveal" style="display:grid;gap:28px;--d:90ms">
+        <div class="info-list">
+          <div><span class="mono muted">Email</span><a class="h3" href={`mailto:${site.email}`}>{site.email}</a></div>
+          <div><span class="mono muted">Phone</span>{site.phones.map((p) => <a class="h3" href={`tel:${p.replace(/[^+\d]/g, '')}`}>{p}</a>)}</div>
+          <div><span class="mono muted">Visit</span><a href={site.mapsUrl} target="_blank" rel="noopener" style="font-size:19px;line-height:1.4">Medicaps University campus<br />{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}</a></div>
+          <div><span class="mono muted">Hours</span><p style="font-size:19px">{site.hours}</p></div>
+        </div>
+        <iframe class="map" src={site.mapsEmbed} title="Map showing Medicaps University, Indore" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </aside>
+    </div>
+  </section>
+  <script>
+    // Preselect the role when arriving from the Investors or Mentors page.
+    const role = new URLSearchParams(location.search).get('role');
+    const sel = document.getElementById('c-role') as HTMLSelectElement | null;
+    if (role && sel && [...sel.options].some((o) => o.value === role)) sel.value = role;
+  </script>
+</Base>

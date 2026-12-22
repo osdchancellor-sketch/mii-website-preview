@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+<Base title="Page not found" description="This page does not exist on the MII Foundation website." noindex>
+  <PageHero eyebrow="Error 404" lead="The page may have moved, or the link may be wrong.">
+    We could not find that <span class="accent">page.</span>
+    <div class="cta-row" slot="actions"><a class="btn btn-ink" href="/">Go to the home page <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/contact/">Contact us</a></div>
+  </PageHero>
+</Base>

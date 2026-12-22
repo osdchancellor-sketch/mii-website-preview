@@ -1,0 +1,21 @@
+---
+interface Props { eyebrow?: string; title?: string; text?: string }
+const {
+  eyebrow = 'Applications open',
+  title = 'Have an idea worth building?',
+  text = 'Tell us what you are working on. Our team reviews every application and replies with next steps.',
+} = Astro.props;
+---
+<section class="wrap" style="max-width:none;padding-inline:0">
+  <div class="band band-glow dark section">
+    <div class="wrap" style="display:grid;gap:28px">
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 class="h1" style="max-width:16ch">{title}</h2>
+      <p class="lead">{text}</p>
+      <div class="cta-row">
+        <a class="btn btn-paper" href="/apply/">Apply for incubation <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="/contact/">Talk to the team</a>
+      </div>
+    </div>
+  </div>
+</section>

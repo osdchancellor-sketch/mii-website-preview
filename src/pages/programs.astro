@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import { site, process, eligibility, office, software, labs, support, spaces, cld } from '../data/site';
+const cohortPhases = [
+  { w: 'Weeks 1–3', t: 'Foundation and problem validation' },
+  { w: 'Weeks 4–6', t: 'Traction and MVP development' },
+  { w: 'Weeks 7–9', t: 'Company formation and compliance' },
+  { w: 'Weeks 10–12', t: 'Launch and Demo Day' },
+];
+---
+<Base title="Programs: Incubation and Pre-Incubation" description="Explore the MII Foundation Incubation Program and the 12-week Zero-to-Company cohort. See eligibility, the incubation process, facilities, labs and software.">
+  <PageHero eyebrow="Programs" lead="Whether you have a raw idea or a registered company with a working product, there is a structured path for you at MII Foundation.">
+    From idea to market. We are your <span class="accent">launchpad.</span>
+    <div class="cta-row" slot="actions">
+      <a class="btn btn-ink" href="/apply/">Incubate with us <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#eligibility">Check eligibility</a>
+    </div>
+  </PageHero>
+
+  <section class="wrap section" id="incubation" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="split">
+      <div class="sticky reveal">
+        <span class="eyebrow">Incubation Program</span>
+        <h2 class="h2">Built for scalable startups.</h2>
+      </div>
+      <div class="reveal" style="display:grid;gap:28px">
+        <p class="lead">The Incubation Program is for startups with scalable and sustainable product or service ideas. It combines expertise, technology support, investor access, market entry assistance and a wide network.</p>
+        <p style="color:var(--ink-2);max-width:62ch">A network of mentors gives sector-specific and domain-specific guidance. With rigorous training, business consultation and milestone-driven support, your startup works towards four outcomes:</p>
+        <ul class="ticks">
+          <li>A scalable business strategy</li>
+          <li>A functional minimum viable product (MVP)</li>
+          <li>A market-ready, sustainable revenue model</li>
+          <li>Qualification for seed-stage funding</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="head reveal"><span class="eyebrow">Incubation process</span><h2 class="h2">Four stages, one clear path.</h2></div>
+    <ol class="steps">{process.map((p, i) => <li class="step reveal" style={`--d:${i * 70}ms`}><h3 class="h3">{p.title}</h3><p>{p.text}</p></li>)}</ol>
+  </section>
+
+  <section class="wrap section" id="eligibility" style="padding-top:0">
+    <div class="split">
+      <div class="sticky reveal">
+        <span class="eyebrow">Eligibility</span>
+        <h2 class="h2">Are you eligible to apply?</h2>
+        <p class="lead">The program is open to early-stage startups with a strong vision for growth. Here is what we look for.</p>
+        <a class="btn btn-ink" style="justify-self:start" href="/apply/">Start your application <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+      <dl class="rows reveal">{eligibility.map((e) => <div class="row"><dt>{e.label}</dt><dd>{e.text}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="wrap" style="max-width:none;padding-inline:0" id="cohort">
+    <div class="band band-glow dark section">
+      <div class="wrap split">
+        <div class="sticky reveal">
+          <span class="eyebrow">Pre-incubation · Cohort 01</span>
+          <h2 class="h2">Zero-to-Company: idea to registered startup in <span class="accent">twelve weeks.</span></h2>
+          <p class="lead">A structured sprint for idea-stage founders. You finish with an incorporated company, a live MVP, DPIIT recognition support and your first customers.</p>
+          <div class="chips"><span class="chip">12–15 startups per batch</span><span class="chip">₹0 cash fee</span><span class="chip">2–5% equity, negotiable</span><span class="chip">All sectors</span></div>
+          <a class="btn btn-paper" style="justify-self:start" href={site.cohortUrl}>Visit the cohort site <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <dl class="rows reveal" style="border-color:rgba(255,255,255,.14)">
+          {cohortPhases.map((c) => <div class="row" style="border-color:rgba(255,255,255,.14)"><dt style="color:rgba(251,250,248,.55)">{c.w}</dt><dd>{c.t}</dd></div>)}
+          <div class="row" style="border-color:rgba(255,255,255,.14)"><dt style="color:rgba(251,250,248,.55)">Finale</dt><dd>Pitch to 30–50 investors at Demo Day</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="head reveal"><span class="eyebrow">Why incubate with us</span><h2 class="h2">The right support, resources and network.</h2></div>
+    <div class="grid g3">{support.map((s, i) => <div class="card reveal" style={`--d:${(i % 3) * 70}ms`}><span class="num">0{i + 1}</span><h3 class="h3">{s.title}</h3><p>{s.text}</p></div>)}</div>
+  </section>
+
+  <section class="wrap section" id="facilities" style="padding-top:0">
+    <div class="head reveal"><span class="eyebrow">Facilities</span><h2 class="h2">Office, software and advanced labs.</h2></div>
+    <div class="bento reveal" style="margin-bottom:20px">
+      <figure class="b-wide"><img src={cld(spaces[0], 900)} alt="Co-working space at MII Foundation" loading="lazy" decoding="async" /></figure>
+      <figure><img src={cld(spaces[4], 600)} alt="Incubation centre seating" loading="lazy" decoding="async" /></figure>
+      <figure><img src={cld(spaces[1], 600)} alt="Workstations at the incubation centre" loading="lazy" decoding="async" /></figure>
+    </div>
+    <div class="grid g3">
+      <div class="card reveal"><span class="num">Office facility</span><ul class="ticks">{office.map((o) => <li>{o}</li>)}</ul></div>
+      <div class="card reveal" style="--d:70ms"><span class="num">Software</span><p>Licensed engineering and design tools available to incubated teams.</p><div class="chips">{software.map((s) => <span class="chip">{s}</span>)}</div></div>
+      <div class="card reveal" style="--d:140ms"><span class="num">Advanced facility</span><div class="chips">{labs.map((s) => <span class="chip">{s}</span>)}</div></div>
+    </div>
+  </section>
+
+  <Cta title="Ready to incubate with us?" />
+</Base>

@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, eligibility } from '../data/site';
+---
+<Base title="Apply for Incubation" description="Apply to the MII Foundation Incubation Program or the 12-week Zero-to-Company cohort at Medicaps University, Indore. Tell us about your startup in a few minutes.">
+  <PageHero eyebrow="Apply" lead="It takes about five minutes. Share the basics and a short pitch. Our team reviews every application and contacts you about next steps.">
+    Tell us what you are <span class="accent">building.</span>
+  </PageHero>
+  <section class="wrap section" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="split split-form">
+      <div class="form-card reveal">
+        <form class="form" data-form="apply" data-endpoint={site.api.contact} data-success="Application received. Thank you for applying. The MII team will contact you about next steps." novalidate>
+          <input type="hidden" name="role" value="entrepreneur" />
+          <p class="mono muted">About you</p>
+          <div class="form-grid">
+            <div class="field"><label for="a-name">Founder's full name</label><input id="a-name" name="name" type="text" autocomplete="name" required /><span class="err" aria-live="polite"></span></div>
+            <div class="field"><label for="a-email">Email</label><input id="a-email" name="email" type="email" autocomplete="email" required /><span class="err" aria-live="polite"></span></div>
+            <div class="field"><label for="a-phone">Mobile number</label><input id="a-phone" name="contact" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit number" required /><span class="err" aria-live="polite"></span></div>
+            <div class="field"><label for="a-program">Program</label>
+              <select id="a-program" name="program" required>
+                <option value="Incubation Program">Incubation Program</option>
+                <option value="Zero-to-Company cohort">Zero-to-Company cohort (pre-incubation)</option>
+                <option value="Not sure yet">Not sure yet</option>
+              </select><span class="err" aria-live="polite"></span></div>
+          </div>
+          <p class="mono muted" style="margin-top:10px">About your startup</p>
+          <div class="form-grid">
+            <div class="field"><label for="a-startup">Startup or project name</label><input id="a-startup" name="startup" type="text" autocomplete="organization" required /><span class="err" aria-live="polite"></span></div>
+            <div class="field"><label for="a-sector">Sector</label><input id="a-sector" name="sector" type="text" placeholder="e.g. Agritech, SaaS, Pharma" required /><span class="err" aria-live="polite"></span></div>
+            <div class="field"><label for="a-stage">Current stage</label>
+              <select id="a-stage" name="stage" required>
+                <option value="">Select a stage</option><option>Idea</option><option>Prototype</option><option>MVP</option><option>Market ready</option>
+              </select><span class="err" aria-live="polite"></span></div>
+            <div class="field"><label for="a-entity">Company type</label>
+              <select id="a-entity" name="entity" required>
+                <option value="">Select a type</option><option>Not registered yet</option><option>Private Limited Company</option><option>Limited Liability Partnership (LLP)</option><option>Partnership Firm</option>
+              </select><span class="err" aria-live="polite"></span></div>
+          </div>
+          <div class="field"><label for="a-web">Website or pitch deck link <span class="opt">(optional)</span></label><input id="a-web" name="website" type="url" inputmode="url" placeholder="https://" /></div>
+          <div class="field"><label for="a-msg">Your pitch</label><textarea id="a-msg" name="message" placeholder="What problem are you solving, for whom, and what have you built so far?" required></textarea><span class="err" aria-live="polite"></span></div>
+          <div class="hp" aria-hidden="true"><label for="a-hp">Company website</label><input class="hp-input" id="a-hp" name="company_website" type="text" tabindex="-1" autocomplete="off" /></div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <div class="cta-row"><button class="btn btn-ink" type="submit">Submit application <span class="arr" aria-hidden="true">→</span></button></div>
+        </form>
+      </div>
+      <aside class="reveal" style="display:grid;gap:24px;--d:90ms">
+        <div class="card card-bone">
+          <span class="num">Incubation Program · eligibility</span>
+          <ul class="ticks">{eligibility.map((e) => <li><span><strong style="font-weight:500;color:var(--ink)">{e.label}.</strong> {e.text}</span></li>)}</ul>
+        </div>
+        <a class="card card-ink" href={site.cohortUrl}>
+          <span class="num" style="color:rgba(251,250,248,.6)">Only have an idea?</span>
+          <h2 class="h3">The Zero-to-Company cohort is built for you.</h2>
+          <p>12 weeks from raw idea to registered startup. No cash fee.</p>
+          <span class="link foot" style="align-self:start;border-color:rgba(255,255,255,.3)">Visit the cohort site <span class="arr" aria-hidden="true">→</span></span>
+        </a>
+        <p class="muted" style="font-size:15px">Prefer to talk first? Call <a href="tel:+917723019451" style="color:var(--ink)">+91-7723019451</a> or email <a href={`mailto:${site.email}`} style="color:var(--ink)">{site.email}</a>.</p>
+      </aside>
+    </div>
+  </section>
+</Base>

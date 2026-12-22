@@ -1,0 +1,14 @@
+---
+interface Props { eyebrow: string; lead?: string }
+const { eyebrow, lead } = Astro.props;
+---
+<section class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">{eyebrow}</span>
+    <h1 class="h1" style="max-width:18ch"><slot /></h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot name="actions" />
+  </div>
+</section>

@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { backers, startups, stats, agencies, cld } from '../data/site';
+const reasons = [
+  { t: 'Pre-vetted startups', d: 'Every startup passes ideation, pre-incubation and a demo selection panel before it is incubated.' },
+  { t: 'Government and university backed', d: 'MII Foundation is the official incubator of Medicaps University and is recognised under the Madhya Pradesh Startup Policy.' },
+  { t: 'Early access', d: 'See companies at Demo Day and through direct introductions, before they raise widely.' },
+];
+---
+<Base title="Invest in Startups at MII Foundation" description="Access pre-vetted, high-growth startups through MII Foundation, a government and university backed incubator at Medicaps University, Indore.">
+  <PageHero eyebrow="Investors" lead="Join our mission to back founders from incubation to impact. We introduce you to startups that match your thesis.">
+    Invest in the next <span class="accent">big idea.</span>
+    <div class="cta-row" slot="actions">
+      <a class="btn btn-ink" href="/contact/?role=investor">Become an investor <span class="arr" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="/startups/">Explore startups</a>
+    </div>
+  </PageHero>
+
+  <section class="wrap section" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="head reveal"><span class="eyebrow">Why invest with MII</span><h2 class="h2">A curated pipeline you can trust.</h2></div>
+    <div class="grid g3">{reasons.map((r, i) => <div class="card reveal" style={`--d:${i * 70}ms`}><span class="num">0{i + 1}</span><h3 class="h3">{r.t}</h3><p>{r.d}</p></div>)}</div>
+  </section>
+
+  <section class="wrap" style="max-width:none;padding-inline:0" aria-label="Impact in numbers">
+    <div class="band band-glow dark section-tight"><div class="wrap"><div class="stats" style="border-top:0">{stats.map((s) => <div class="stat reveal"><b>{s.value}</b><span>{s.label}</span></div>)}</div></div></div>
+  </section>
+
+  <section class="wrap section">
+    <div class="split">
+      <div class="sticky reveal"><span class="eyebrow">Our investors</span><h2 class="h2">Backed by leaders and strategic partners.</h2></div>
+      <dl class="rows reveal">{backers.map((b) => <div class="row"><dt>{b.name}</dt><dd style="font-size:17px;color:var(--ink-2)">{b.text}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="head-row">
+      <div class="head reveal"><span class="eyebrow">In the portfolio</span><h2 class="h2">Startups you could meet.</h2></div>
+      <a class="link reveal" href="/startups/">View all startups <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <div class="grid g3">{startups.slice(0, 3).map((s) => <article class="card startup reveal"><div class="logo"><img src={cld(s.image, 400)} alt={`${s.name} logo`} loading="lazy" decoding="async" /></div><span class="num">{s.sector}</span><h3 class="h3">{s.name}</h3><p>{s.text}</p></article>)}</div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="head reveal"><span class="eyebrow">Government funding agencies</span><h2 class="h2">Connected to the national funding network.</h2></div>
+    <div class="logo-grid reveal">{agencies.map((a) => <div class="logo-cell"><img src={cld(a.image, 300)} alt={a.name} loading="lazy" decoding="async" /></div>)}</div>
+  </section>
+
+  <section class="wrap" style="max-width:none;padding-inline:0">
+    <div class="band band-glow dark section"><div class="wrap" style="display:grid;gap:28px">
+      <span class="eyebrow">Next step</span>
+      <h2 class="h1" style="max-width:16ch">Tell us what you like to fund.</h2>
+      <p class="lead">Share your sectors and cheque size. We will reply with startups worth a conversation.</p>
+      <div class="cta-row"><a class="btn btn-paper" href="/contact/?role=investor">Get in touch <span class="arr" aria-hidden="true">→</span></a></div>
+    </div></div>
+  </section>
+</Base>

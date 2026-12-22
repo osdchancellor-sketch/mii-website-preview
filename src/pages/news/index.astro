@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PostCard from '../../components/PostCard.astro';
+import Cta from '../../components/Cta.astro';
+import { posts } from '../../data/news';
+const [first, ...rest] = posts;
+---
+<Base title="News and Events" description="News, events and announcements from MII Foundation, the startup incubator of Medicaps University, Indore: demo days, competitions and program updates.">
+  <PageHero eyebrow="News & events" lead="Demo days, competitions and announcements from the MII Foundation community.">
+    What is happening at <span class="accent">MII.</span>
+  </PageHero>
+  <section class="wrap section" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="reveal"><PostCard post={first} feature /></div>
+    {rest.length > 0 && <div class="grid g2" style="margin-top:clamp(48px,7vw,96px)">{rest.map((p) => <div class="reveal"><PostCard post={p} /></div>)}</div>}
+  </section>
+  <Cta eyebrow="Stay in the loop" title="Want to attend the next event?" text="Subscribe to the newsletter in the footer, or tell us what you are building and we will invite you." />
+</Base>

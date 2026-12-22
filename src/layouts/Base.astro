@@ -1,0 +1,229 @@
+---
+import '../styles/global.css';
+import { site, nav } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  jsonld?: object[];
+  noindex?: boolean;
+}
+const { title, description, image = site.ogImage, type = 'website', jsonld = [], noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+const fullTitle = title.includes('MII Foundation') ? title : `${title} | MII Foundation`;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': ['Organization', 'LocalBusiness'],
+  '@id': `${site.url}/#organization`,
+  name: site.name,
+  legalName: site.legalName,
+  description: 'The official startup incubation centre of Medicaps University, Indore, recognised under the Madhya Pradesh Startup Policy.',
+  url: site.url,
+  logo: `${site.url}/favicon.svg`,
+  image: site.ogImage,
+  email: site.email,
+  telephone: site.phones[1],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postal,
+    addressCountry: site.address.country,
+  },
+  openingHours: 'Mo-Sa 08:30-20:30',
+  parentOrganization: { '@type': 'CollegeOrUniversity', name: 'Medicaps University', url: site.universityUrl },
+  sameAs: Object.values(site.social),
+};
+const year = new Date().getFullYear();
+// Review copies are built with PUBLIC_PREVIEW=1: hidden from search engines, forms send nothing.
+const preview = import.meta.env.PUBLIC_PREVIEW === '1';
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(noindex || preview) && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#fbfaf8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://res.cloudinary.com" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
+
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {[org, ...jsonld].map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  </head>
+  <body data-preview={preview ? '1' : undefined}>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="site-header" id="site-header">
+      <div class="nav">
+        <a class="brand" href="/" aria-label="MII Foundation home">
+          <img src={site.logoWhite} alt="MII Foundation" width="43" height="30" />
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+        <div class="nav-end">
+          <a class="btn btn-ink btn-sm" href="/apply/">Apply <span class="arr" aria-hidden="true">→</span></a>
+          <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet"><span></span></button>
+        </div>
+      </div>
+      <nav class="sheet" id="sheet" aria-label="Mobile">
+        {nav.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        <a href="/faq/">FAQ</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </header>
+
+    <main id="main"><slot /></main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="foot-top">
+          <div class="foot-col">
+            <a class="brand" href="/" aria-label="MII Foundation home"><img src={site.logoWhite} alt="MII Foundation" width="51" height="36" style="height:36px" loading="lazy" /></a>
+            <p style="max-width:30ch;margin-top:10px">The startup incubator of Medicaps University, Indore. Recognised under the Madhya Pradesh Startup Policy.</p>
+          </div>
+          <div class="foot-col">
+            <h2>Explore</h2>
+            {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+            <a href="/faq/">FAQ</a>
+          </div>
+          <div class="foot-col">
+            <h2>Get in touch</h2>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            {site.phones.map((p) => <a href={`tel:${p.replace(/[^+\d]/g, '')}`}>{p}</a>)}
+            <a href={site.mapsUrl} target="_blank" rel="noopener">{site.address.street},<br />{site.address.city}, {site.address.region} {site.address.postal}</a>
+          </div>
+          <div class="foot-col">
+            <h2>Newsletter</h2>
+            <p>News, event dates and program openings. No spam.</p>
+            <form class="form" data-form="newsletter" data-endpoint={site.api.subscribe} novalidate>
+              <div class="subscribe">
+                <label class="hp" for="nl-email">Email address</label>
+                <input id="nl-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required />
+                <button class="btn btn-paper btn-sm" type="submit">Subscribe</button>
+              </div>
+              <p class="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+        <div class="foot-bottom">
+          <span>© {year} MII Foundation. An initiative of <a href={site.universityUrl} target="_blank" rel="noopener">Medicaps University</a>.</span>
+          <nav aria-label="Social">
+            {Object.entries(site.social).map(([k, v]) => <a href={v} target="_blank" rel="noopener">{k}</a>)}
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu
+      const header = document.getElementById('site-header')!;
+      const btn = document.getElementById('menu-btn')!;
+      const setMenu = (open: boolean) => {
+        header.toggleAttribute('data-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      };
+      btn.addEventListener('click', () => setMenu(!header.hasAttribute('data-open')));
+      document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
+
+      // Entrance motion
+      const items = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+          { rootMargin: '0px 0px -8% 0px' }
+        );
+        items.forEach((el) => io.observe(el));
+      } else items.forEach((el) => el.classList.add('in'));
+
+      // Forms: validate, then post JSON to the MII backend.
+      const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((form) => {
+        const status = form.querySelector<HTMLElement>('.form-status')!;
+        const say = (state: 'ok' | 'error' | '', msg = '') => { status.dataset.state = state; status.textContent = msg; };
+
+        const validate = () => {
+          let first: HTMLElement | null = null;
+          form.querySelectorAll<HTMLInputElement>('[name]').forEach((el) => {
+            if (el.classList.contains('hp-input')) return;
+            const v = el.value.trim();
+            let msg = '';
+            if (el.required && !v) msg = 'This field is required.';
+            else if (v && el.type === 'email' && !emailOk(v)) msg = 'Enter a valid email address.';
+            else if (v && el.type === 'tel' && v.replace(/\D/g, '').slice(-10).length !== 10) msg = 'Enter a 10-digit mobile number.';
+            el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+            const err = el.closest('.field')?.querySelector('.err');
+            if (err) err.textContent = msg;
+            if (msg && !first) first = el;
+          });
+          return first as HTMLElement | null;
+        };
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          say('');
+          const bad = validate();
+          if (bad) { bad.focus(); if (form.dataset.form === 'newsletter') say('error', 'Enter a valid email address.'); return; }
+          const d = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+          if (d.company_website) return; // honeypot: bots fill this, people never see it
+          if (document.body.dataset.preview) { form.reset(); say('ok', 'Preview site: the form works, but nothing was sent.'); return; }
+
+          let payload: Record<string, string>;
+          if (form.dataset.form === 'newsletter') payload = { email: d.email.trim() };
+          else {
+            const phone = d.contact.replace(/\D/g, '').slice(-10);
+            const extra = form.dataset.form === 'apply'
+              ? [`[Application] ${d.program}`, `Startup: ${d.startup}`, `Stage: ${d.stage}`, `Entity: ${d.entity}`, `Sector: ${d.sector}`, d.website && `Website: ${d.website}`, '', d.message].filter((x) => x !== undefined && x !== false).join('\n')
+              : d.message || '';
+            payload = { name: d.name.trim(), email: d.email.trim(), contact: phone, role: d.role || 'entrepreneur', message: extra };
+          }
+
+          const submit = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+          const label = submit.innerHTML;
+          submit.disabled = true; submit.textContent = 'Sending…';
+          try {
+            const res = await fetch(form.dataset.endpoint!, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+            const json = await res.json().catch(() => ({}));
+            const ok = res.ok && (json.success === true || json.message === 'Successfully Inserted Query');
+            if (!ok) throw new Error(json.message || 'Request failed');
+            form.reset();
+            say('ok', form.dataset.success || 'Thank you. We have received your message.');
+          } catch (err) {
+            const dup = form.dataset.form === 'newsletter' && /already|exist|in use/i.test(String((err as Error).message));
+            say('error', dup ? 'This email is already subscribed.' : 'We could not send this right now. Please try again, or email info@miifoundation.com.');
+          } finally {
+            submit.disabled = false; submit.innerHTML = label;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

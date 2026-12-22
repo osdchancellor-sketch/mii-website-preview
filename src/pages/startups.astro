@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import { startups, stats, cld } from '../data/site';
+---
+<Base title="Startups at MII Foundation" description="Meet the startups building at MII Foundation, Medicaps University: PocketVendr, Noteables, ILYSIANO Consultancy, IQ Paths and SDC.">
+  <PageHero eyebrow="Portfolio" lead="Founders across commerce, consulting, personal branding and software are building their companies at MII Foundation.">
+    The startups building at <span class="accent">MII.</span>
+  </PageHero>
+  <section class="wrap section" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="grid g3">
+      {startups.map((s, i) => (
+        <article class="card startup reveal" style={`--d:${(i % 3) * 70}ms`}>
+          <div class="logo"><img src={cld(s.image, 400)} alt={`${s.name} logo`} loading="lazy" decoding="async" /></div>
+          <span class="num">{s.sector}</span>
+          <h2 class="h3">{s.name}</h2>
+          <p>{s.text}</p>
+        </article>
+      ))}
+      <a class="card card-ink reveal" href="/apply/">
+        <span class="num" style="color:rgba(251,250,248,.6)">Your startup</span>
+        <h2 class="h3">This space is for you.</h2>
+        <p>Apply to join the next group of founders at MII Foundation.</p>
+        <span class="link foot" style="align-self:start;border-color:rgba(255,255,255,.3)">Apply now <span class="arr" aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </section>
+  <section class="wrap section" style="padding-top:0" aria-label="Impact in numbers">
+    <div class="stats">{stats.map((s) => <div class="stat reveal"><b>{s.value}</b><span>{s.label}</span></div>)}</div>
+  </section>
+  <Cta />
+</Base>
