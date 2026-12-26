@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import { site, spaces, campusBodies, cld } from '../data/site';
+import { uniFacts, uniFaculties, uniSupport, studentPath } from '../data/extra';
+const pending = uniFacts.some((f) => !f.value);
+---
+<Base title="Medicaps University, Indore" description="Medicaps University, Indore is the home of MII Foundation. See how the university's faculties, labs and student bodies support startups on campus.">
+  <PageHero eyebrow="Medicaps University" lead="MII Foundation is the official incubation centre of Medicaps University, a private university in Indore, Central India. The campus is where our founders work, test and hire.">
+    The university behind the <span class="accent">incubator.</span>
+    <div class="cta-row" slot="actions"><a class="btn btn-ink" href={site.universityUrl} target="_blank" rel="noopener">Visit medicaps.ac.in <span class="arr" aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="/facilities/">See the labs</a></div>
+  </PageHero>
+
+  <section class="wrap" style="padding-bottom:var(--section)">
+    <div class="bento reveal">
+      <figure class="b-big"><img src={cld(spaces[0], 1000)} alt="Incubation centre on the Medicaps University campus" loading="lazy" decoding="async" /></figure>
+      <figure class="b-wide"><img src={cld(spaces[3], 900)} alt="Workspace on campus" loading="lazy" decoding="async" /></figure>
+      <figure><img src={cld(spaces[1], 600)} alt="Workstations" loading="lazy" decoding="async" /></figure>
+      <figure><img src={cld(spaces[2], 600)} alt="Meeting area" loading="lazy" decoding="async" /></figure>
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="head reveal"><span class="eyebrow">At a glance</span><h2 class="h2">The university in numbers.</h2>{pending && <span class="badge">Facts to be added</span>}</div>
+    <div class="grid g3">{uniFacts.map((f) => <div class="card reveal"><span class="num">{f.label}</span><p class="h2" style="color:var(--ink);font-size:clamp(30px,3.6vw,48px)">{f.value || '—'}</p></div>)}</div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="split">
+      <div class="sticky reveal"><span class="eyebrow">Faculties</span><h2 class="h2">Expertise across disciplines.</h2><p class="lead">Each faculty brings labs and mentors a startup can draw on.</p></div>
+      <dl class="rows reveal">{uniFaculties.map((f) => <div class="row"><dt>{f.name}</dt><dd style="font-size:17px;color:var(--ink-2)">{f.text}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="wrap" style="max-width:none;padding-inline:0">
+    <div class="band band-glow dark section"><div class="wrap">
+      <div class="head reveal"><span class="eyebrow">Why it matters to founders</span><h2 class="h2">What a university gives a startup.</h2></div>
+      <div class="grid g2">{uniSupport.map((s, i) => <div class="reveal" style={`--d:${(i % 2) * 70}ms;display:grid;gap:10px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)`}><h3 class="h3">{s.title}</h3><p class="muted">{s.text}</p></div>)}</div>
+    </div></div>
+  </section>
+
+  <section class="wrap section">
+    <div class="head reveal"><span class="eyebrow">For students</span><h2 class="h2">From classroom to company.</h2><p class="lead">Student bodies on campus feed directly into MII Foundation's programs.</p></div>
+    <ol class="steps" data-journey>{studentPath.map((p) => <li class="step"><h3 class="h3">{p.title}</h3><p>{p.text}</p></li>)}</ol>
+    <div class="chips reveal" style="margin-top:40px">{campusBodies.map((c) => <span class="chip">{c}</span>)}<a class="chip" href="/research/">Research commercialisation →</a><a class="chip" href="/jobs/">Startup jobs and internships →</a></div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="split">
+      <div class="sticky reveal"><span class="eyebrow">Location</span><h2 class="h2">Indore, Madhya Pradesh.</h2><p class="lead">{site.address.street}, {site.address.city}, {site.address.region} {site.address.postal}</p><a class="link" style="justify-self:start" href={site.mapsUrl} target="_blank" rel="noopener">Open in Google Maps <span class="arr" aria-hidden="true">↗</span></a></div>
+      <iframe class="map reveal" style="height:420px" src={site.mapsEmbed} title="Map showing Medicaps University, Indore" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+  <Cta />
+</Base>

@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { globalPillars, globalSteps } from '../data/extra';
+---
+<Base title="International Collaboration" description="International collaboration at MII Foundation: global partnerships, international mentorship, startup exchange and cross-border opportunities for founders in Indore.">
+  <PageHero eyebrow="International collaboration" lead="Good companies are built locally and sold everywhere. We connect founders in Indore with partners, mentors and markets abroad.">
+    Built in Indore. Ready for the <span class="accent">world.</span>
+    <div class="cta-row" slot="actions"><a class="btn btn-ink" href="/contact/?role=other">Partner with us <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/mentors/">Meet the mentors</a></div>
+  </PageHero>
+
+  <section class="wrap section" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="head reveal"><span class="eyebrow">Four pillars</span><h2 class="h2">How we open borders for founders.</h2></div>
+    <div class="grid g2">{globalPillars.map((g, i) => <div class="card card-xl reveal" style={`--d:${(i % 2) * 80}ms;min-height:240px`}><span class="num">0{i + 1}</span><h3 class="h3" style="font-size:clamp(24px,2.6vw,32px)">{g.title}</h3><p>{g.text}</p></div>)}</div>
+  </section>
+
+  <section class="wrap" style="max-width:none;padding-inline:0">
+    <div class="band band-glow dark section"><div class="wrap split">
+      <div class="sticky reveal"><span class="eyebrow">Already happening</span><h2 class="h2">Global access starts with our <span class="accent">mentors.</span></h2></div>
+      <div class="reveal" style="display:grid;gap:22px">
+        <p class="lead">At Demo Day 2026, Hyperflex co-founder Vishal Rathod joined MII Foundation as a mentor and extended cloud credits and access to international networks to our startups.</p>
+        <a class="link" style="justify-self:start;border-color:rgba(255,255,255,.3)" href="/news/demo-day-2026/">Read the Demo Day recap <span class="arr" aria-hidden="true">→</span></a>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="wrap section">
+    <div class="head reveal"><span class="eyebrow">Going global</span><h2 class="h2">A path to your first market abroad.</h2></div>
+    <ol class="steps" data-journey>{globalSteps.map((p) => <li class="step"><h3 class="h3">{p.title}</h3><p>{p.text}</p></li>)}</ol>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="grid g3">
+      <a class="card card-bone reveal" href="/contact/?role=other"><span class="num">Incubators and universities</span><h3 class="h3">Set up an exchange</h3><p>Host our founders, send yours, or run a joint program.</p><span class="link foot" style="align-self:start">Propose a partnership <span class="arr" aria-hidden="true">→</span></span></a>
+      <a class="card card-bone reveal" style="--d:70ms" href="/contact/?role=mentor"><span class="num">International mentors</span><h3 class="h3">Mentor from anywhere</h3><p>Give an hour a month to founders entering your market.</p><span class="link foot" style="align-self:start">Join as a mentor <span class="arr" aria-hidden="true">→</span></span></a>
+      <a class="card card-bone reveal" style="--d:140ms" href="/contact/?role=investor"><span class="num">Global investors and companies</span><h3 class="h3">Meet our startups</h3><p>Find pilots, suppliers and investments in Central India.</p><span class="link foot" style="align-self:start">Request introductions <span class="arr" aria-hidden="true">→</span></span></a>
+    </div>
+  </section>
+</Base>

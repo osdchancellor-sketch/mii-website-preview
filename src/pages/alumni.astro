@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import { alumniStartups, alumniBenefits } from '../data/extra';
+import { startupPages } from '../data/content';
+import { cld } from '../data/site';
+const sample = alumniStartups.some((a) => a.sample);
+---
+<Base title="Alumni Startups" description="Graduated startups from MII Foundation, Medicaps University: the founders, their products and what they have achieved since incubation.">
+  <PageHero eyebrow="Alumni startups" lead="Incubation ends. The relationship does not. These are the companies that started here and kept going.">
+    Graduated, and still <span class="accent">growing.</span>
+  </PageHero>
+
+  <section class="wrap section" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="head reveal"><span class="eyebrow">Graduated startups</span><h2 class="h2">Founders, products and achievements.</h2>{sample && <span class="badge">Placeholder cards · add your graduated startups</span>}</div>
+    <div class="grid g3">
+      {alumniStartups.map((a, i) => (
+        <article class="card reveal" style={`--d:${i * 70}ms`}>
+          <span class="num">{a.year}</span>
+          <h3 class="h3">{a.name}</h3>
+          <dl class="mini"><div><dt>Founder</dt><dd>{a.founder}</dd></div><div><dt>Product</dt><dd>{a.product}</dd></div><div><dt>Achievement</dt><dd>{a.achievement}</dd></div></dl>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="head-row"><div class="head reveal"><span class="eyebrow">Next to graduate</span><h2 class="h2">Currently incubating.</h2></div><a class="link reveal" href="/startups/">View the portfolio <span class="arr" aria-hidden="true">→</span></a></div>
+    <div class="grid g3">{startupPages.slice(0, 3).map((s) => <a class="card startup reveal" href={`/startups/${s.slug}/`}><div class="logo"><img src={cld(s.image, 400)} alt={`${s.name} logo`} loading="lazy" decoding="async" /></div><span class="num">{s.sector}</span><h3 class="h3">{s.name}</h3><p>{s.text}</p></a>)}</div>
+  </section>
+
+  <section class="wrap" style="max-width:none;padding-inline:0">
+    <div class="band band-glow dark section"><div class="wrap">
+      <div class="head reveal"><span class="eyebrow">Alumni network</span><h2 class="h2">Once an MII founder, always one.</h2></div>
+      <div class="grid g3">{alumniBenefits.map((s, i) => <div class="reveal" style={`--d:${i * 70}ms;display:grid;gap:10px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)`}><h3 class="h3">{s.title}</h3><p class="muted">{s.text}</p></div>)}</div>
+      <div class="cta-row reveal" style="margin-top:40px"><a class="btn btn-paper" href="/contact/?role=entrepreneur">Alumni founder? Update your profile <span class="arr" aria-hidden="true">→</span></a></div>
+    </div></div>
+  </section>
+  <div style="height:var(--section)"></div>
+  <Cta />
+</Base>

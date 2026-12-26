@@ -1,19 +1,38 @@
 ---
 import Base from '../layouts/Base.astro';
 import Faq from '../components/Faq.astro';
-import Cta from '../components/Cta.astro';
 import PostCard from '../components/PostCard.astro';
 import Quiz from '../components/Quiz.astro';
-import { startupPages } from '../data/content';
+import { site, stats, process, support, agencies, mentors, labs, spaces, faqs, cld } from '../data/site';
 import { schemes } from '../data/more';
-import { guides } from '../data/content';
-import { site, stats, process, support, agencies, spaces, software, labs, faqs, cld } from '../data/site';
+import { startupPages, guides } from '../data/content';
 import { posts, fmtDate } from '../data/news';
 
 const latest = posts[0];
 const photos = [...spaces, ...posts.map((p) => p.image)];
 const homeFaqs = faqs.filter((f) => ['What is MII Foundation?', 'Who can apply for the Incubation Program?', 'I only have an idea. Which program is right for me?', 'Does MII Foundation provide funding?', 'How do I apply?'].includes(f.q));
 const ticker = [...agencies.map((a) => a.name), 'Madhya Pradesh Startup Policy'];
+const headline = ['Where', 'campus', 'ideas', 'become'];
+const manifesto = 'MII Foundation is the official incubator of Medicaps University. We back founders with workspace, mentors, labs and access to funding, from the first idea to the first customers.'.split(' ');
+
+const orbit = [
+  { label: 'Founders', big: '500+', title: 'Entrepreneurs supported', text: 'Students, faculty and outside founders building companies from the Medicaps campus.', href: '/startups/', cta: 'Meet the startups' },
+  { label: 'Mentors', big: String(mentors.length), title: 'Mentors on call', text: 'Industry founders, government officials and university deans who guide every startup.', href: '/mentors/', cta: 'Meet the mentors' },
+  { label: 'Investors', big: '₹10 Cr+', title: 'In incubation and startup funding', text: 'A network of investors and strategic backers who meet founders at Demo Day and beyond.', href: '/investors/', cta: 'Invest with MII' },
+  { label: 'Labs', big: String(labs.length), title: 'Advanced labs', text: 'From 3D printing and precision fabrication to pharma tech and microscopy.', href: '/facilities/', cta: 'Explore the labs' },
+  { label: 'Funding', big: String(schemes.length), title: 'Funding schemes mapped', text: 'Central and state grants, fellowships and seed funds, explained in plain language.', href: '/funding/', cta: 'Browse schemes' },
+  { label: 'University', big: '5', title: 'Faculties to draw on', text: 'Medicaps University gives founders faculty expertise across engineering, pharmacy, agriculture, management and science.', href: '/medicaps-university/', cta: 'About the university' },
+];
+
+const more = [
+  { k: 'JB', t: 'Jobs & internships', d: 'Openings at incubated startups, for students and graduates.', h: '/jobs/', wide: true },
+  { k: 'GL', t: 'Global collaboration', d: 'Partnerships, international mentors, startup exchange and cross-border access.', h: '/global/', wide: true },
+  { k: 'RC', t: 'Research commercialisation', d: 'Patents, technology transfer and research-based startups.', h: '/research/' },
+  { k: 'AL', t: 'Alumni startups', d: 'Graduated founders, their products and achievements.', h: '/alumni/' },
+  { k: 'FS', t: `${schemes.length} funding schemes`, d: 'Grants and seed support, and how we help you apply.', h: '/funding/' },
+  { k: 'GD', t: `${guides.length} founder guides`, d: 'DPIIT recognition, company structure, pitch decks and more.', h: '/resources/', wide: true },
+  { k: 'ST', t: 'Founder stories', d: 'The problems our founders chose and what they are building.', h: '/stories/', wide: true },
+];
 const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url }];
 ---
 <Base
@@ -21,85 +40,93 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: si
   description="MII Foundation is the official startup incubator of Medicaps University, Indore. Get workspace, mentorship, labs and access to funding to take your idea to market."
   jsonld={jsonld}
 >
-  <section class="hero hero-home">
-    <div class="hero-grid" aria-hidden="true"></div>
-    <div class="hero-glow" aria-hidden="true"></div>
+  <!-- 1. Hero: an interactive field of ideas -->
+  <section class="home-hero dark" data-hero data-scene="hero">
+    <canvas aria-hidden="true"></canvas>
     <div class="wrap hero-inner">
       <a class="pill-live" href={site.cohortUrl}><i></i> Cohort 01 applications are open <span aria-hidden="true">→</span></a>
-      <span class="eyebrow">Medicaps Innovation &amp; Incubation Foundation · Indore</span>
-      <h1 class="display">Where campus ideas become <span class="accent">companies.</span></h1>
-      <p class="lead">MII Foundation is the official incubator of Medicaps University. We back founders with workspace, mentors, labs and access to funding, from the first idea to the first customers.</p>
+      <h1 class="display" aria-label="Where campus ideas become companies.">
+        {headline.map((w, i) => <><span class="wd" aria-hidden="true"><span style={`--i:${i}`}>{w}</span></span>{' '}</>)}
+        <span class="wd" aria-hidden="true"><span class="accent" style="--i:4">companies.</span></span>
+      </h1>
+      <p class="lead">The official incubator of Medicaps University, Indore. Workspace, mentors, labs and funding access for founders, from first idea to first customers.</p>
       <div class="cta-row">
-        <a class="btn btn-ink" href="/apply/">Apply for incubation <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-paper" href="/apply/">Apply for incubation <span class="arr" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="/programs/">Explore programs</a>
       </div>
-    </div>
-    <div class="wrap" style="margin-top:clamp(40px,6vw,72px)">
-      <div class="hero-media reveal">
-        <img src={cld(latest.image, 1800)} alt={latest.imageAlt} width="1800" height="770" fetchpriority="high" />
-        <a class="hero-note" href={`/news/${latest.slug}/`}>
-          <span class="mono">Latest · {fmtDate(latest.date)}</span>
-          <strong>{latest.title} <span aria-hidden="true">→</span></strong>
-        </a>
+      <div class="hero-foot">
+        <div class="mini">{stats.map((s) => <div><b data-count>{s.value}</b><span>{s.label}</span></div>)}</div>
+        <span class="tap-hint mono"><i></i> Move and tap anywhere</span>
       </div>
-    </div>
-  </section>
-
-  <section class="wrap" aria-label="Impact in numbers">
-    <div class="stats">
-      {stats.map((s) => <div class="stat reveal"><b data-count>{s.value}</b><span>{s.label}</span></div>)}
     </div>
   </section>
 
   <section class="section-tight" aria-label="Government funding agencies in our network">
-    <div class="marquee">
-      <div class="marquee-track mono">
-        {[...ticker, ...ticker].map((t) => <span>{t}</span>)}
+    <div class="marquee"><div class="marquee-track mono">{[...ticker, ...ticker].map((t) => <span>{t}</span>)}</div></div>
+  </section>
+
+  <!-- 2. Manifesto that lights up as you read -->
+  <section class="wrap section" style="padding-top:clamp(24px,4vw,56px)" data-scene="words">
+    <span class="eyebrow" style="margin-bottom:28px">Who we are</span>
+    <p class="manifesto">{manifesto.map((w) => <><span class="wd2">{w}</span>{' '}</>)}</p>
+  </section>
+
+  <!-- 3. Photo that opens to full screen on scroll -->
+  <section class="scene-photo" data-scene="pin" aria-label="Latest from MII Foundation">
+    <div class="pin">
+      <div class="lead-in wrap"><span class="eyebrow">Latest from campus</span></div>
+      <div class="frame"><img src={cld(latest.image, 2000)} alt={latest.imageAlt} width="2000" height="1125" loading="lazy" decoding="async" /></div>
+      <div class="cap wrap">
+        <span class="mono" style="color:rgba(251,250,248,.7)">{latest.category} · {fmtDate(latest.date)}</span>
+        <h2 class="h1" style="max-width:18ch;font-size:clamp(32px,5.4vw,72px)">{latest.title}</h2>
+        <a class="btn btn-paper" style="justify-self:start" href={`/news/${latest.slug}/`}>Read the story <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
-  <section class="wrap section" style="padding-top:0">
+  <!-- 4. Ecosystem orbit -->
+  <section class="wrap section">
     <div class="head reveal">
-      <span class="eyebrow">Who we work with</span>
-      <h2 class="h2">One ecosystem. Three ways in.</h2>
+      <span class="eyebrow">The ecosystem</span>
+      <h2 class="h2">Everything a founder needs, in one <span class="accent">orbit.</span></h2>
+      <p class="lead">Tap a node to see what stands behind every startup at MII.</p>
     </div>
-    <div class="grid g3">
-      <a class="card reveal" href="/programs/">
-        <span class="num">Founders</span>
-        <h3 class="h3">Build your startup here</h3>
-        <p>Join the Incubation Program or the 12-week Zero-to-Company cohort and get the support to ship, register and sell.</p>
-        <span class="link foot" style="align-self:start">See programs <span class="arr" aria-hidden="true">→</span></span>
-      </a>
-      <a class="card reveal" style="--d:80ms" href="/investors/">
-        <span class="num">Investors</span>
-        <h3 class="h3">Fund what comes next</h3>
-        <p>Meet pre-vetted, high-growth startups inside a government and university backed network.</p>
-        <span class="link foot" style="align-self:start">Invest with MII <span class="arr" aria-hidden="true">→</span></span>
-      </a>
-      <a class="card reveal" style="--d:160ms" href="/mentors/">
-        <span class="num">Mentors</span>
-        <h3 class="h3">Guide the next founders</h3>
-        <p>Share your experience with early-stage teams alongside industry leaders, officials and academicians.</p>
-        <span class="link foot" style="align-self:start">Meet the mentors <span class="arr" aria-hidden="true">→</span></span>
-      </a>
+    <div class="orbit-wrap" data-orbit>
+      <div class="orbit reveal">
+        <div class="orbit-ring">
+          {orbit.map((o, i) => <div class="orbit-node" style={`--i:${i}`}><span><button type="button" data-node aria-pressed="false">{o.label}</button></span></div>)}
+        </div>
+        <div class="orbit-core"><img src={site.logoWhite} alt="MII Foundation" width="115" height="81" loading="lazy" /></div>
+      </div>
+      <div aria-live="polite">
+        {orbit.map((o, i) => (
+          <div class="orbit-panel" data-panel hidden={i !== 0}>
+            <span class="num">0{i + 1} / 0{orbit.length} · {o.label}</span>
+            <p class="big accent">{o.big}</p>
+            <h3 class="h3" style="font-size:clamp(24px,2.6vw,32px)">{o.title}</h3>
+            <p class="lead">{o.text}</p>
+            <a class="link" style="justify-self:start" href={o.href}>{o.cta} <span class="arr" aria-hidden="true">→</span></a>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
+  <!-- 5. Programs: cards that tilt -->
   <section class="wrap section" style="padding-top:0">
     <div class="head reveal">
       <span class="eyebrow">Programs</span>
       <h2 class="h2">Two programs, matched to your <span class="accent">stage.</span></h2>
     </div>
     <div class="grid g2">
-      <a class="card card-bone card-xl reveal" href="/programs/#incubation">
+      <a class="card card-bone card-xl reveal" data-tilt href="/programs/#incubation">
         <span class="num">For registered startups</span>
         <h3 class="h2" style="font-size:clamp(30px,3.4vw,44px)">Incubation Program</h3>
         <p>For startups with a prototype, MVP or market-ready product. Milestone-driven support to build a scalable strategy, a sustainable revenue model and qualify for seed funding.</p>
         <div class="chips"><span class="chip">Workspace</span><span class="chip">Mentors</span><span class="chip">Labs</span><span class="chip">Seed funding access</span></div>
         <span class="link foot" style="align-self:start">Program details <span class="arr" aria-hidden="true">→</span></span>
       </a>
-      <a class="card card-ink card-xl reveal" style="--d:100ms" href={site.cohortUrl}>
+      <a class="card card-ink card-xl reveal" data-tilt style="--d:100ms" href={site.cohortUrl}>
         <span class="num" style="color:rgba(251,250,248,.6)">For idea-stage founders</span>
         <h3 class="h2" style="font-size:clamp(30px,3.4vw,44px)">Zero-to-Company cohort</h3>
         <p>A 12-week pre-incubation sprint from raw idea to registered startup: a live MVP, incorporation, DPIIT recognition support and first customers, ending with Demo Day.</p>
@@ -109,35 +136,39 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: si
     </div>
   </section>
 
-  <section class="wrap section" style="padding-top:0">
+  <!-- 6. The journey: scroll down, travel sideways -->
+  <section class="scene-h" data-scene="h" aria-label="How incubation works">
+    <div class="pin">
+      <div class="wrap"><div class="head" style="margin-bottom:0"><span class="eyebrow">How incubation works</span><h2 class="h2">Four stages from idea to market.</h2></div></div>
+      <ol class="h-track">
+        {process.map((p, i) => <li class="h-panel"><span class="n">0{i + 1}</span><h3 class="h3" style="font-size:clamp(26px,3vw,36px)">{p.title}</h3><p>{p.text}</p></li>)}
+        <li class="h-panel end">
+          <span class="mono" style="color:rgba(251,250,248,.6)">Your turn</span>
+          <h3 class="h2" style="font-size:clamp(32px,4vw,52px)">Ready for <span class="accent" style="background-image:var(--grad-soft)">stage one?</span></h3>
+          <a class="btn btn-paper" style="align-self:start" href="/apply/">Apply now <span class="arr" aria-hidden="true">→</span></a>
+        </li>
+      </ol>
+      <div class="h-bar" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <!-- 7. Program finder -->
+  <section class="wrap section">
     <div class="split">
       <div class="sticky reveal"><span class="eyebrow">Program finder</span><h2 class="h2">Not sure which one? Find out in <span class="accent">30 seconds.</span></h2><p class="lead">Three quick questions, one clear recommendation.</p></div>
       <div class="reveal"><Quiz /></div>
     </div>
   </section>
 
-  <section class="wrap section" style="padding-top:0">
-    <div class="head reveal">
-      <span class="eyebrow">How incubation works</span>
-      <h2 class="h2">Four stages from idea to market.</h2>
-    </div>
-    <ol class="steps" data-journey>
-      {process.map((p) => <li class="step"><h3 class="h3">{p.title}</h3><p>{p.text}</p></li>)}
-    </ol>
-  </section>
-
+  <!-- 8. What you get -->
   <section class="wrap" style="max-width:none;padding-inline:0">
     <div class="band band-glow dark section">
       <div class="wrap">
-        <div class="head reveal">
-          <span class="eyebrow">What you get</span>
-          <h2 class="h2">Everything a founding team needs, on one campus.</h2>
-        </div>
+        <div class="head reveal"><span class="eyebrow">What you get</span><h2 class="h2">Everything a founding team needs, on one campus.</h2></div>
         <div class="grid g3">
           {support.map((s, i) => (
             <div class="reveal" style={`--d:${(i % 3) * 70}ms;display:grid;gap:10px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)`}>
-              <h3 class="h3">{s.title}</h3>
-              <p class="muted">{s.text}</p>
+              <span class="num" style="color:rgba(251,250,248,.5)">0{i + 1}</span><h3 class="h3">{s.title}</h3><p class="muted">{s.text}</p>
             </div>
           ))}
         </div>
@@ -145,24 +176,16 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: si
     </div>
   </section>
 
+  <!-- 9. More than an incubator -->
   <section class="wrap section">
-    <div class="head-row">
-      <div class="head reveal">
-        <span class="eyebrow">The campus</span>
-        <h2 class="h2">A workspace with real labs behind it.</h2>
-        <p class="lead">Co-working cabins and meeting rooms sit next to university labs for fabrication, automation, pharma and more.</p>
-      </div>
-      <a class="link reveal" href="/programs/#facilities">All facilities <span class="arr" aria-hidden="true">→</span></a>
-    </div>
-    <div class="bento reveal">
-      <figure class="b-big"><img src={cld(spaces[0], 1000)} alt="Co-working space at MII Foundation" loading="lazy" decoding="async" /></figure>
-      <figure><img src={cld(spaces[1], 600)} alt="Workstations at the incubation centre" loading="lazy" decoding="async" /></figure>
-      <figure><img src={cld(spaces[2], 600)} alt="Meeting area at the incubation centre" loading="lazy" decoding="async" /></figure>
-      <figure class="b-wide"><img src={cld(spaces[3], 900)} alt="Incubation centre interior" loading="lazy" decoding="async" /></figure>
-    </div>
-    <div class="grid g2" style="margin-top:20px">
-      <div class="card reveal"><span class="num">Software</span><div class="chips">{software.map((s) => <span class="chip">{s}</span>)}</div></div>
-      <div class="card reveal"><span class="num">Advanced labs</span><div class="chips">{labs.slice(0, 7).map((s) => <span class="chip">{s}</span>)}<a class="chip" href="/programs/#facilities">+{labs.length - 7} more</a></div></div>
+    <div class="head reveal"><span class="eyebrow">More than an incubator</span><h2 class="h2">Jobs, research, global reach and a network for life.</h2></div>
+    <div class="bento-links">
+      {more.map((m, i) => (
+        <a class:list={['card reveal', m.wide && 'wide', i % 3 === 0 && 'card-bone']} data-tilt style={`--d:${(i % 3) * 70}ms`} href={m.h}>
+          <span class="ico">{m.k}</span><h3 class="h3">{m.t}</h3><p>{m.d}</p>
+          <span class="link foot" style="align-self:start">Open <span class="arr" aria-hidden="true">→</span></span>
+        </a>
+      ))}
     </div>
   </section>
 
@@ -172,34 +195,15 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: si
     </div></div>
   </section>
 
-  <section class="wrap section" style="padding-top:0">
-    <div class="grid g2">
-      <a class="card card-bone card-xl reveal" style="min-height:340px" href="/funding/">
-        <span class="num">Funding &amp; schemes</span>
-        <h3 class="h2" style="font-size:clamp(28px,3.2vw,42px)">{schemes.length} funding schemes, explained in plain language.</h3>
-        <p>Seed funds, prototype grants and fellowships from central and state agencies, and how we help you apply.</p>
-        <span class="link foot" style="align-self:start">Browse schemes <span class="arr" aria-hidden="true">→</span></span>
-      </a>
-      <a class="card card-xl reveal" style="min-height:340px;--d:90ms" href="/resources/">
-        <span class="num">Founder resources</span>
-        <h3 class="h2" style="font-size:clamp(28px,3.2vw,42px)">Free guides for first-time founders.</h3>
-        <ul class="ticks">{guides.map((g: any) => <li>{g.title}</li>)}</ul>
-        <span class="link foot" style="align-self:start">Read the guides <span class="arr" aria-hidden="true">→</span></span>
-      </a>
-    </div>
-  </section>
-
+  <!-- 10. Portfolio -->
   <section class="wrap section" style="padding-top:0">
     <div class="head-row">
-      <div class="head reveal">
-        <span class="eyebrow">Portfolio</span>
-        <h2 class="h2">Startups building at MII.</h2>
-      </div>
+      <div class="head reveal"><span class="eyebrow">Portfolio</span><h2 class="h2">Startups building at MII.</h2></div>
       <a class="link reveal" href="/startups/">View all startups <span class="arr" aria-hidden="true">→</span></a>
     </div>
     <div class="grid g3">
       {startupPages.slice(0, 3).map((s, i) => (
-        <a class="card startup reveal" style={`--d:${i * 70}ms`} href={`/startups/${s.slug}/`}>
+        <a class="card startup reveal" data-tilt style={`--d:${i * 70}ms`} href={`/startups/${s.slug}/`}>
           <div class="logo"><img src={cld(s.image, 400)} alt={`${s.name} logo`} loading="lazy" decoding="async" /></div>
           <span class="num">{s.sector}</span>
           <h3 class="h3">{s.name}</h3>
@@ -210,29 +214,35 @@ const jsonld = [{ '@context': 'https://schema.org', '@type': 'WebSite', name: si
     </div>
   </section>
 
+  <!-- 11. News -->
   <section class="wrap section" style="padding-top:0">
     <div class="head-row">
-      <div class="head reveal">
-        <span class="eyebrow">News &amp; events</span>
-        <h2 class="h2">What is happening on campus.</h2>
-      </div>
+      <div class="head reveal"><span class="eyebrow">News &amp; events</span><h2 class="h2">What is happening on campus.</h2></div>
       <div class="cta-row reveal" style="gap:24px"><a class="link" href="/events/">Events <span class="arr" aria-hidden="true">→</span></a><a class="link" href="/news/">All news <span class="arr" aria-hidden="true">→</span></a></div>
     </div>
-    <div class="grid g2">
-      {posts.slice(0, 2).map((p) => <div class="reveal"><PostCard post={p} /></div>)}
-    </div>
+    <div class="grid g2">{posts.slice(0, 2).map((p) => <div class="reveal"><PostCard post={p} /></div>)}</div>
   </section>
 
+  <!-- 12. FAQ -->
   <section class="wrap section" style="padding-top:0">
     <div class="split">
-      <div class="sticky reveal">
-        <span class="eyebrow">FAQ</span>
-        <h2 class="h2">Questions founders ask first.</h2>
-        <a class="link" style="justify-self:start" href="/faq/">Read all FAQs <span class="arr" aria-hidden="true">→</span></a>
-      </div>
+      <div class="sticky reveal"><span class="eyebrow">FAQ</span><h2 class="h2">Questions founders ask first.</h2><a class="link" style="justify-self:start" href="/faq/">Read all FAQs <span class="arr" aria-hidden="true">→</span></a></div>
       <div class="reveal"><Faq items={homeFaqs} /></div>
     </div>
   </section>
 
-  <Cta />
+  <!-- 13. Closing call -->
+  <section class="wrap" style="max-width:none;padding-inline:0">
+    <div class="band band-glow dark section">
+      <div class="wrap" style="display:grid;gap:32px">
+        <span class="eyebrow">Applications open</span>
+        <h2 class="big-cta reveal">Build it <span class="accent">here.</span></h2>
+        <p class="lead">Tell us what you are working on. Our team reviews every application and replies with next steps.</p>
+        <div class="cta-row">
+          <a class="btn btn-paper" href="/apply/">Apply for incubation <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="/contact/">Talk to the team</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </Base>

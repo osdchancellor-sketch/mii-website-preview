@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Cta from '../components/Cta.astro';
+import { researchPillars, researchSteps, researchAreas } from '../data/extra';
+---
+<Base title="Research Commercialisation and Technology Transfer" description="MII Foundation helps Medicaps University faculty and scholars commercialise research: patents, technology transfer, licensing and research-based startups.">
+  <PageHero eyebrow="Research commercialisation" lead="Research that stays in a journal helps few people. We help faculty and scholars turn findings into patents, licences and companies.">
+    From the lab to the <span class="accent">market.</span>
+    <div class="cta-row" slot="actions"><a class="btn btn-ink" href="/contact/?role=other">Discuss your research <span class="arr" aria-hidden="true">→</span></a><a class="btn btn-ghost" href="/facilities/">See the labs</a></div>
+  </PageHero>
+
+  <section class="wrap section" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="head reveal"><span class="eyebrow">What we do</span><h2 class="h2">Four ways research reaches the market.</h2></div>
+    <div class="grid g2">{researchPillars.map((g, i) => <div class="card card-xl reveal" style={`--d:${(i % 2) * 80}ms;min-height:240px`}><span class="num">0{i + 1}</span><h3 class="h3" style="font-size:clamp(24px,2.6vw,32px)">{g.title}</h3><p>{g.text}</p></div>)}</div>
+  </section>
+
+  <section class="wrap section" style="padding-top:0">
+    <div class="split">
+      <div class="sticky reveal"><span class="eyebrow">The path</span><h2 class="h2">Five steps from invention to impact.</h2><p class="lead">Talk to us before you publish. Public disclosure can affect what you are able to patent.</p></div>
+      <dl class="rows reveal">{researchSteps.map((s, i) => <div class="row"><dt>0{i + 1} · {s.title}</dt><dd style="font-size:17px;color:var(--ink-2)">{s.text}</dd></div>)}</dl>
+    </div>
+  </section>
+
+  <section class="wrap" style="max-width:none;padding-inline:0">
+    <div class="band band-glow dark section"><div class="wrap">
+      <div class="head reveal"><span class="eyebrow">Research areas</span><h2 class="h2">Where university research meets industry need.</h2></div>
+      <div class="chips reveal">{researchAreas.map((a) => <span class="chip" style="font-size:16px;padding:12px 18px">{a}</span>)}</div>
+    </div></div>
+  </section>
+
+  <section class="wrap section">
+    <div class="grid g2">
+      <a class="card card-bone card-xl reveal" style="min-height:280px" href="/stories/iq-paths/"><span class="num">Faculty-led startup</span><h3 class="h2" style="font-size:clamp(28px,3.2vw,42px)">IQ Paths</h3><p>Led by Prof. Sanket Gupta, IQ Paths shows how faculty can build a company on campus.</p><span class="link foot" style="align-self:start">Read the story <span class="arr" aria-hidden="true">→</span></span></a>
+      <a class="card card-xl reveal" style="min-height:280px;--d:90ms" href="/funding/"><span class="num">Funding for research ventures</span><h3 class="h2" style="font-size:clamp(28px,3.2vw,42px)">Grants for prototypes and proof of concept.</h3><p>Schemes such as NIDHI PRAYAS and BIRAC BIG fund the step from lab result to working product.</p><span class="link foot" style="align-self:start">Browse schemes <span class="arr" aria-hidden="true">→</span></span></a>
+    </div>
+  </section>
+  <Cta eyebrow="For faculty and scholars" title="Have research with a market?" text="Share it with us in confidence. We will tell you honestly whether to patent, license or build a company." />
+</Base>

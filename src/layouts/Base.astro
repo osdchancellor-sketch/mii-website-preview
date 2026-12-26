@@ -129,11 +129,11 @@ const preview = import.meta.env.PUBLIC_PREVIEW === '1';
           </div>
           <div class="foot-col">
             <h2>For founders</h2>
-            <a href="/programs/">Programs</a><a href="/funding/">Funding &amp; schemes</a><a href="/facilities/">Facilities &amp; labs</a><a href="/resources/">Resources</a><a href="/startups/">Startups</a><a href="/stories/">Founder stories</a><a href="/apply/">Apply</a>
+            <a href="/programs/">Programs</a><a href="/funding/">Funding &amp; schemes</a><a href="/facilities/">Facilities &amp; labs</a><a href="/resources/">Resources</a><a href="/startups/">Startups</a><a href="/stories/">Founder stories</a><a href="/alumni/">Alumni startups</a><a href="/jobs/">Jobs &amp; internships</a><a href="/research/">Research commercialisation</a>
           </div>
           <div class="foot-col">
             <h2>MII Foundation</h2>
-            <a href="/about/">About</a><a href="/team/">Team &amp; careers</a><a href="/mentors/">Mentors &amp; partners</a><a href="/investors/">Investors</a><a href="/events/">Events</a><a href="/news/">News</a><a href="/faq/">FAQ</a>
+            <a href="/about/">About</a><a href="/medicaps-university/">Medicaps University</a><a href="/team/">Team &amp; careers</a><a href="/mentors/">Mentors &amp; partners</a><a href="/investors/">Investors</a><a href="/global/">Global collaboration</a><a href="/events/">Events</a><a href="/news/">News</a><a href="/faq/">FAQ</a>
           </div>
           <div class="foot-col">
             <h2>Get in touch</h2>
@@ -164,6 +164,7 @@ const preview = import.meta.env.PUBLIC_PREVIEW === '1';
     </footer>
 
     <script>
+      import { initFx } from '../scripts/fx';
       document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape') return;
         document.getElementById('site-header')?.removeAttribute('data-open');
@@ -322,6 +323,7 @@ const preview = import.meta.env.PUBLIC_PREVIEW === '1';
           }
         });
       });
+      initFx();
       });
     </script>
   </body>

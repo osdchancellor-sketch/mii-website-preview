@@ -9,14 +9,18 @@ export const navGroups = [
     { label: 'Programs overview', href: '/programs/', note: 'Incubation and the 12-week cohort' },
     { label: 'Funding & schemes', href: '/funding/', note: 'Grants and seed support you can apply for' },
     { label: 'Facilities & labs', href: '/facilities/', note: 'Workspace, software and advanced labs' },
+    { label: 'Research commercialisation', href: '/research/', note: 'Patents, technology transfer, spin-outs' },
   ] },
   { label: 'Startups', href: '/startups/', items: [
     { label: 'Portfolio', href: '/startups/', note: 'Startups building at MII' },
+    { label: 'Alumni startups', href: '/alumni/', note: 'Graduated founders and their products' },
     { label: 'Founder stories', href: '/stories/', note: 'How our founders got started' },
+    { label: 'Jobs & internships', href: '/jobs/', note: 'Openings at incubated startups' },
   ] },
   { label: 'Network', href: '/mentors/', items: [
     { label: 'Mentors & partners', href: '/mentors/', note: 'The people guiding our founders' },
     { label: 'Investors', href: '/investors/', note: 'Back the next big idea' },
+    { label: 'Global collaboration', href: '/global/', note: 'Partnerships, exchange, cross-border access' },
     { label: 'Team & careers', href: '/team/', note: 'Who we are and how to join' },
   ] },
   { label: 'News', href: '/news/', items: [
@@ -24,7 +28,10 @@ export const navGroups = [
     { label: 'Events', href: '/events/', note: 'Demo days, competitions, workshops' },
   ] },
   { label: 'Resources', href: '/resources/' },
-  { label: 'About', href: '/about/' },
+  { label: 'About', href: '/about/', items: [
+    { label: 'About MII Foundation', href: '/about/', note: 'Mission, vision and leadership' },
+    { label: 'Medicaps University', href: '/medicaps-university/', note: 'The campus behind the incubator' },
+  ] },
 ];
 
 /* ---------- Funding and schemes ---------- */
